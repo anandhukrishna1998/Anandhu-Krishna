@@ -20,7 +20,6 @@ export const site = {
   intro:
     'I architect intelligent systems at the intersection of large language models, autonomous agentic workflows and scalable machine learning — turning research prototypes into high-performance, enterprise-grade production.',
   facts: ['LLMs & agentic AI', 'vLLM · llama.cpp', 'GCP Vertex AI', 'Paris, France'],
-  currently: { label: 'Currently', title: 'AI Engineer at Hubicus (Ipsos BVA)', href: '/#experience' },
   availability:
     'Open to high-impact AI engineering, agentic architecture research and technical consultancy — in Paris and globally.',
   socials: [
@@ -54,8 +53,8 @@ export const projects: Project[] = [
     category: 'Enterprise AI',
     context: 'AXA Group Operations',
     years: '2025',
-    cover: '/images/fold.jpg',
-    tint: '#e8e2d6',
+    cover: '/images/halcyon.jpg',
+    tint: '#ebe3d6',
     summary: 'Turning insurance contracts into computable knowledge graphs with multimodal LLMs.',
     stack: ['GPT-4o', 'Neo4j', 'Kuzu', 'Langfuse', 'Docker', 'Clean Architecture'],
     body: [
@@ -104,8 +103,8 @@ export const projects: Project[] = [
     category: 'Big data',
     context: '6D Technologies',
     years: '2021 — 2023',
-    cover: '/images/kite.jpg',
-    tint: '#d9e6dc',
+    cover: '/images/aurora.jpg',
+    tint: '#efe4d8',
     summary: 'Predictive churn and upsell for millions of telecom subscribers.',
     stack: ['XGBoost', 'Matrix factorisation', 'FP-Growth', 'Time series', 'Big data'],
     body: [
@@ -252,6 +251,8 @@ export const writing = [
 
 export const now = {
   label: 'Now',
+  pill: 'Currently',
+  href: '/#experience',
   role: 'AI Engineer at Hubicus (Ipsos BVA)',
   body: 'Sovereign inference engines with vLLM and llama.cpp, open-weight models on Vertex AI, and enterprise LLM runtimes with zero data leakage and EU AI Act compliance.',
 }

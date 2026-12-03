@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 
 import type { Project } from '../../data/site'
 import { cx } from '../lib/cx'
+import { ease } from '../lib/ease'
 import { Parallax } from './motion'
 
 export function WorkCard({ project, index = 0 }: { project: Project; index?: number }) {
@@ -17,7 +18,7 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.9, delay: (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.9, delay: (index % 2) * 0.1, ease }}
       className={cx(project.size === 'large' ? 'md:col-span-2' : 'md:col-span-1')}
     >
       <Link

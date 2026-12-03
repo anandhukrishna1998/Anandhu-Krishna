@@ -61,9 +61,7 @@ export function Work() {
               View repository
               <ArrowUpRight className="size-4" />
             </a>
-          ) : (
-            <p className="mt-8 max-w-xs text-[13.5px] leading-relaxed text-faint">Source not public — happy to walk through it.</p>
-          )}
+          ) : null}
         </Reveal>
         <div className="max-w-2xl">
           {project.body.map((paragraph, i) => (

@@ -44,7 +44,8 @@ export function About() {
               churn models.
             </p>
             <p>
-                            I’m based in {site.location}, and I work in English, French and Malayalam. Most of what I build lives inside products rather than on a demo page, so the projects here are a selection rather than everything I’ve built.
+              I’m based in {site.location}, and I work in English, French and Malayalam. Most of what I build lives inside products rather than on a
+              demo page, so the projects here are a selection rather than everything I’ve built.
             </p>
           </Reveal>
 

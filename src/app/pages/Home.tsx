@@ -1,12 +1,12 @@
-import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, Plus } from 'lucide-react'
-import { useState } from 'react'
+import { motion } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { capabilities, education, experience, now, projects, site, writing } from '../../data/site'
+import { education, experience, now, projects, site, writing } from '../../data/site'
+import { Capabilities } from '../components/Capabilities'
+import { HeroField } from '../components/HeroField'
 import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
-import { cx } from '../lib/cx'
 import { ease } from '../lib/ease'
 
 export function Home() {
@@ -18,12 +18,12 @@ export function Home() {
         <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1, ease }} className="mb-7">
             <Link
-              to={site.currently.href}
+              to={now.href}
               className="link-draw inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-fg"
             >
-              <span className="round size-1.5 rounded-full bg-accent" />
-              {site.currently.label} — {site.currently.title}
-              <ArrowUpRight className="size-3.5" />
+              <span className="round size-1.5 shrink-0 rounded-full bg-accent" />
+              {now.pill} — {now.role}
+              <ArrowUpRight className="size-3.5 shrink-0" />
             </Link>
           </motion.div>
           <h1 className="font-display text-[clamp(64px,13.5vw,210px)]">
@@ -244,75 +244,5 @@ export function Home() {
         </div>
       </section>
     </>
-  )
-}
-
-// Slow colour fields behind the hero: the accent, a coral and a warm peach,
-// blurred and drifting, fading into the paper before the intro line. The
-// grain keeps it from reading as a flat gradient.
-function HeroField() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_60%,transparent_96%)]">
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, ease }} className="absolute inset-0">
-        <div className="round absolute -top-[25%] right-[-12%] h-[95%] w-[70%] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgb(47_59_255/0.72),transparent)] blur-3xl" />
-        <div className="round absolute -top-[10%] left-[-12%] h-[80%] w-[62%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.62),transparent)] blur-3xl" />
-        <div className="round absolute top-[22%] left-[32%] h-[70%] w-[56%] animate-drift-c rounded-full bg-[radial-gradient(closest-side,rgb(255_196_120/0.7),transparent)] blur-3xl" />
-        <div className="round absolute top-[45%] right-[12%] h-[50%] w-[40%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(196_170_255/0.55),transparent)] blur-3xl" />
-      </motion.div>
-      <div className="grain absolute inset-0" />
-    </div>
-  )
-}
-
-function Capabilities() {
-  const [open, setOpen] = useState(0)
-  return (
-    <ul className="border-t border-line">
-      {capabilities.map((group, i) => {
-        const isOpen = open === i
-        return (
-          <li key={group.title} className="border-b border-line">
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              onClick={() => setOpen(isOpen ? -1 : i)}
-              className="group flex w-full items-center gap-4 py-7 text-left sm:gap-6"
-            >
-              <span className="w-8 shrink-0 text-[14px] tabular-nums text-faint sm:w-10">0{i + 1}</span>
-              <span className={cx('font-display min-w-0 flex-1 text-[28px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/60 group-hover:text-fg')}>
-                {group.title}
-              </span>
-              <span
-                className={cx(
-                  'grid size-10 shrink-0 place-items-center rounded-[12px] border border-line-strong transition-colors duration-300',
-                  isOpen && 'border-fg bg-fg text-bg',
-                )}
-              >
-                <Plus className={cx('size-4 transition-transform duration-500', isOpen && 'rotate-45')} />
-              </span>
-            </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.45, ease }}
-                  className="overflow-hidden"
-                >
-                  <ul className="flex max-w-2xl flex-wrap gap-2 pb-8 pl-4 sm:pl-16">
-                    {group.items.map((item) => (
-                      <li key={item} className="rounded-[10px] border border-line px-3 py-1.5 text-[13px] text-muted">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </li>
-        )
-      })}
-    </ul>
   )
 }

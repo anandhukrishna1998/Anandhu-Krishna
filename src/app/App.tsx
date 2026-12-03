@@ -26,7 +26,9 @@ function ScrollManager() {
       if (cancelled) return
       const target = document.querySelector(hash)
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' })
+        // Smooth scrolling is inert in a hidden tab, so jump instead there.
+        if (document.hidden) window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 80) })
+        else target.scrollIntoView({ behavior: 'smooth' })
         return
       }
       if (attempts++ < 20) timer = window.setTimeout(look, 50)

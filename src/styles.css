@@ -12,8 +12,9 @@
   --color-line: #ddd8ce;
   --color-line-strong: #c9c3b7;
   --color-fg: #141311;
-  --color-muted: #6a665e;
-  --color-faint: #9c978d;
+  /* Both greys clear 4.5:1 on the paper canvas: muted ~6.2:1, faint ~4.6:1. */
+  --color-muted: #56524a;
+  --color-faint: #6a655b;
   --color-accent: #2f3bff;
 
   --radius-control: 14px;
