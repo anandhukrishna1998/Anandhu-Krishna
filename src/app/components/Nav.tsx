@@ -25,13 +25,17 @@ export function Nav() {
     <NavLink
       key={to}
       to={to}
-      className={({ isActive }) =>
-        cx(
-          'link-draw text-[13px] transition-colors sm:text-[14px]',
-          isActive || (to !== '/' && location.pathname.startsWith(to)) ? 'text-fg' : 'text-muted hover:text-fg',
-          className,
-        )
-      }
+      className={({ isActive }) => {
+        // Hash links always match "/" for NavLink, so match them ourselves:
+        // Work also owns the case-study routes, Experience only its own anchor.
+        const active =
+          to === '/#work'
+            ? location.pathname.startsWith('/work') || location.hash === '#work'
+            : to === '/#experience'
+              ? location.hash === '#experience'
+              : isActive || (to !== '/' && location.pathname.startsWith(to))
+        return cx('link-draw text-[13px] transition-colors sm:text-[14px]', active ? 'text-fg' : 'text-muted hover:text-fg', className)
+      }}
     >
       {label}
     </NavLink>

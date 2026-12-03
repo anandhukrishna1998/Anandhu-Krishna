@@ -21,17 +21,17 @@ bun test
 - `src/data/site.ts` is the whole site: identity, contact details and socials,
   the four projects, the experience timeline and its highlights, education, the
   capability groups, the Medium posts and the "now" panel. The content is his,
-  taken from anandhukrishna.dev — change it here and every page follows.
+  taken from his own portfolio project — change it here and every page follows.
 - `src/app/pages/*` are the three pages; `src/app/components/motion.tsx` holds
   the reusable animation pieces (masked line reveals, parallax, magnetic buttons).
 - `src/styles.css` holds the tokens: a paper canvas, ink text, one electric
   accent, Bricolage Grotesque for display type. Everything rounded is a squircle
   via `corner-shape`; true circles use `.round`.
-- Images in `public/images` are placeholders — the portrait especially. Each
-  project has one cover and the case-study page crops it for detail shots until
-  real screenshots exist.
-- The CV button points at `anandhukrishna.dev/assets/Anandhu_Krishna_CV.pdf`;
-  swap `site.cv` when the PDF lives on this site.
+- Images in `public/images` are his: the portrait and the four project
+  screenshots. Each project has one cover and the case-study page crops it for
+  detail shots.
+- The CV button points at `/Anandhu_Krishna_CV.pdf`, the PDF copied from his
+  portfolio project.
 
 ## Contact form
 

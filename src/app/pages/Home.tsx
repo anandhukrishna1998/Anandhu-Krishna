@@ -156,7 +156,7 @@ export function Home() {
             <Reveal delay={0.2} className="mt-8 max-w-xl text-pretty text-[17px] leading-relaxed text-muted">
               <p>
                 I’m an AI engineer working at the intersection of large language models, autonomous agentic workflows and scalable machine learning.
-                Master’s from EPITA Paris; production AI at Hubicus (Ipsos BVA), AXA Group Operations and 6D Technologies.
+                Master’s from EPITA Paris; designing and operating production AI at Hubicus (Ipsos BVA), AXA Group Operations and 6D Technologies.
               </p>
               <p className="mt-4">Based in {site.location}, working in English, French and Malayalam.</p>
             </Reveal>
@@ -227,7 +227,7 @@ export function Home() {
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="rounded-[32px] bg-fg px-6 py-14 text-bg sm:px-14 sm:py-20">
           <div className="mx-auto max-w-3xl">
-            <p className="text-[12.5px] text-bg/40">{now.label}</p>
+            <p className="text-[12.5px] text-bg/60">{now.label}</p>
             <p className="font-display mt-5 text-balance text-[30px] leading-[1.1] sm:text-[44px]">{now.role}</p>
             <p className="mt-6 max-w-2xl text-pretty text-[16px] leading-relaxed text-bg/70">{now.body}</p>
             <p className="mt-6 max-w-2xl text-pretty text-[15px] leading-relaxed text-bg/50">{site.availability}</p>

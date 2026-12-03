@@ -20,7 +20,7 @@ export function Work() {
       </Link>
 
       <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <Lines as="h1" className="font-display text-[clamp(42px,9vw,140px)]" lines={[project.title]} />
+        <Lines as="h1" className="font-display text-balance text-[clamp(34px,5.5vw,84px)]" lines={[project.title]} />
         <Reveal delay={0.2} className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4">
           {project.summary}
         </Reveal>
@@ -95,7 +95,7 @@ export function Work() {
         </Reveal>
         <Reveal delay={0.1}>
           <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
-            <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(2.2)', transformOrigin: '70% 65%' }} />
+            <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(1.9)', transformOrigin: '70% 65%' }} />
           </div>
         </Reveal>
       </div>
@@ -103,7 +103,7 @@ export function Work() {
       <Link to={`/work/${next.slug}`} className="group mt-32 block border-t border-line pt-10">
         <p className="text-[14px] text-muted">Next project</p>
         <div className="mt-3 flex items-end justify-between gap-6">
-          <h2 className="font-display text-[clamp(44px,8vw,120px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+          <h2 className="font-display text-balance text-[clamp(30px,4.6vw,68px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
             {next.title}
           </h2>
           <span className="image-frame hidden aspect-[4/3] w-[260px] shrink-0 rounded-[20px] sm:block" style={{ background: next.tint }}>

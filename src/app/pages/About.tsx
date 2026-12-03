@@ -33,15 +33,14 @@ export function About() {
         <div className="min-w-0">
           <Reveal className="text-pretty text-[19px] leading-relaxed sm:text-[22px]">
             <p>
-              I’m an AI engineer working at the intersection of large language models, autonomous agentic workflows and scalable machine learning —
-              turning research prototypes into high-performance, enterprise-grade production.
+              I’m an AI engineer on a mission to explore the world and tick off a carefully curated bucket list — executing goals without hitting
+              any syntax errors.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-muted">
             <p>
-              I did my Master’s at EPITA Paris in Computer Science (Data Science & Analysis), and since then I have designed and operated production AI
-              systems at Hubicus (Ipsos BVA), AXA Group Operations and 6D Technologies — from sovereign inference engines to knowledge graphs and
-              churn models.
+              I did my Master’s at EPITA Paris in Computer Science (Data Science & Analysis), with hands-on experience designing and operating
+              production AI systems at Hubicus (IPSOS), AXA Group Operations and 6D Technologies.
             </p>
             <p>
               I’m based in {site.location}, and I work in English, French and Malayalam. Most of what I build lives inside products rather than on a

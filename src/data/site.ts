@@ -1,11 +1,11 @@
 // Everything about Anandhu lives here. The pages read from this file.
 //
-// The content comes from anandhukrishna.dev (his AI-engineering portfolio):
-// the hero copy, the roles and their highlights, the four projects, the skill
-// groups, the languages and the links. Nothing here is invented; when a fact
-// changes, change it here and every page follows.
+// The content comes from his own portfolio project, Anandhu-Krishna: the hero
+// copy, every role and its highlights, the four projects with their real
+// screenshots, the skill groups, the links and the CV PDF. Nothing here is
+// invented; when a fact changes, change it here and every page follows.
 //
-// Images in public/images are placeholders — swap them for real shots.
+// Images in public/images are his: the project screenshots and the portrait.
 
 export const site = {
   name: 'Anandhu Krishna',
@@ -15,13 +15,13 @@ export const site = {
   email: 'anandhukrishna091@gmail.com',
   phone: '+33 07 80 86 43 13',
   phoneHref: 'tel:+330780864313',
-  cv: 'https://anandhukrishna.dev/assets/Anandhu_Krishna_CV.pdf',
+  cv: '/Anandhu_Krishna_CV.pdf',
   headline: 'AI Engineer & Data Scientist',
   intro:
-    'I architect intelligent systems at the intersection of large language models, autonomous agentic workflows and scalable machine learning — turning research prototypes into high-performance, enterprise-grade production.',
-  facts: ['LLMs & agentic AI', 'vLLM · llama.cpp', 'GCP Vertex AI', 'Paris, France'],
+    'Architecting intelligent systems at the intersection of large language models, autonomous agentic workflows and scalable machine learning — transforming complex research prototypes into high-performance, enterprise-grade production.',
+  facts: ['LLMs & agentic AI', 'vLLM · llama.cpp · GCP', 'Agentic RAG · Neo4j', 'Paris, France'],
   availability:
-    'Open to high-impact AI engineering, agentic architecture research and technical consultancy — in Paris and globally.',
+    'Open to high-impact AI Engineering opportunities, agentic architecture research, and technical consultancy in Paris and globally.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/anandhukrishna1998' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anandhu-krishna-84ba28b6/' },
@@ -46,70 +46,74 @@ export interface Project {
   size: 'large' | 'small'
 }
 
+// The AXA repo and the DSA7 repo return 404 when logged out, so both are
+// treated as non-public: those two projects carry no public link, and the
+// case-study page offers a walkthrough instead, as the design already does
+// for non-public work.
 export const projects: Project[] = [
   {
     slug: 'computable-contracts',
-    title: 'Computable contracts',
+    title: 'Computable Contracts via Multimodal LLMs & Graphs',
     category: 'Enterprise AI',
     context: 'AXA Group Operations',
     years: '2025',
-    cover: '/images/halcyon.jpg',
+    cover: '/images/project_contracts_graph.jpg',
     tint: '#ebe3d6',
     summary: 'Turning insurance contracts into computable knowledge graphs with multimodal LLMs.',
-    stack: ['GPT-4o', 'Neo4j', 'Kuzu', 'Langfuse', 'Docker', 'Clean Architecture'],
+    stack: ['GPT-4o', 'Neo4j', 'Kuzu Graph', 'Clean Architecture', 'Langfuse', 'Docker'],
     body: [
       'The production entry module for AXA’s Computable Contracts platform: contracts go in as documents and come out as structured semantic graphs.',
-      'It began with a benchmark of 25+ document-parsing architectures. Multimodal GPT-4o won, scored with custom NID and TEDS metrics, and obligations and entities are modelled in Kuzu and Neo4j for fast multi-hop queries.',
-      'Langfuse traces every LLM call — tokens, cost, latency — inside Dockerised CI/CD, and Clean Architecture keeps the parsers swappable.',
+      'It began with a benchmark of 25+ document-parsing architectures. Multimodal GPT-4o won, scored with custom NID and TEDS metrics, and obligations and entities are modeled in Kuzu and Neo4j for fast multi-hop queries.',
+      'Langfuse traces every LLM call — tokens, cost, latency — inside Dockerized CI/CD, and Clean Architecture keeps the parsers swappable.',
     ],
     size: 'large',
   },
   {
     slug: 'mcp-rag-agent',
-    title: 'MCP server & RAG agent',
-    category: 'Agentic AI',
+    title: 'MCP Server & RAG Knowledge Agent',
+    category: 'Autonomous agents',
     context: 'Hubicus (Ipsos BVA)',
-    years: '2026',
-    cover: '/images/meridian.jpg',
+    years: '2025 — 2026',
+    cover: '/images/project_rag_mcp.jpg',
     tint: '#dbe0f5',
     summary: 'An MCP server and retrieval agent that answer questions from enterprise knowledge.',
-    stack: ['MCP', 'RAG', 'FastAPI', 'Vector DB', 'Guardrails', 'EU AI Act'],
+    stack: ['MCP Protocol', 'RAG', 'FastAPI', 'Vector DB', 'EU AI Act', 'Guardrails'],
     body: [
-      'An enterprise Model Context Protocol server that exposes the SaaS platform’s endpoints, plus an autonomous RAG agent that retrieves and answers from internal knowledge.',
-      'Prompt-injection guardrails, PII redaction and audit telemetry keep it inside GDPR and the EU AI Act, with FastAPI and a vector store underneath.',
+      'An enterprise Model Context Protocol (MCP) server that exposes the SaaS platform’s endpoints, plus an autonomous RAG agent that retrieves and answers from internal knowledge.',
+      'Prompt-injection guardrails, PII redaction and audit telemetry keep it inside the EU AI Act, with FastAPI and a vector store underneath.',
     ],
     link: 'https://github.com/anandhukrishna1998/Llm_Projects/tree/main/chatbot',
     size: 'small',
   },
   {
     slug: 'zero-shot-llms',
-    title: 'Zero-shot LLMs',
-    category: 'Research',
-    context: 'EPITA · Deep learning',
+    title: 'Enhancing Zero-Shot Capabilities in Large Language Models',
+    category: 'Deep learning',
+    context: 'Research',
     years: '2025',
-    cover: '/images/nocturne.jpg',
+    cover: '/images/project_zeroshot_nlp.jpg',
     tint: '#d8d4e4',
-    summary: 'What actually moves zero-shot generalisation in large language models.',
-    stack: ['Transformers', 'PyTorch', 'Hugging Face', 'PEFT', 'Zero-shot'],
+    summary: 'What actually moves zero-shot generalization in large language models.',
+    stack: ['Transformers', 'PyTorch', 'Zero-Shot', 'Hugging Face', 'Fine-Tuning'],
     body: [
-      'An experimental study of what moves zero-shot generalisation: prompt heuristics, parameter-efficient fine-tuning and attention representations.',
+      'An experimental study of what moves zero-shot generalization: prompt heuristics, parameter-efficient fine-tuning (PEFT) and attention representations.',
       'Evaluated across domain-specific NLP benchmarks with PyTorch, Transformers and Hugging Face.',
     ],
     size: 'small',
   },
   {
     slug: 'churn-engine',
-    title: 'Churn & upsell engine',
+    title: 'Predictive Churn & Upsell Recommendation Engine',
     category: 'Big data',
     context: '6D Technologies',
     years: '2021 — 2023',
-    cover: '/images/aurora.jpg',
+    cover: '/images/project_telecom_ai.jpg',
     tint: '#efe4d8',
     summary: 'Predictive churn and upsell for millions of telecom subscribers.',
-    stack: ['XGBoost', 'Matrix factorisation', 'FP-Growth', 'Time series', 'Big data'],
+    stack: ['XGBoost', 'Matrix Factorization', 'FP-Growth', 'Time Series', 'Big Data'],
     body: [
       'A telecom machine-learning pipeline that cut churn by 15% and lifted engagement by 25% for international carriers.',
-      'Matrix factorisation and FP-Growth/Apriori for market baskets, plus XGBoost time-series models predicting next-purchase intervals at 62% accuracy across millions of records.',
+      'Matrix factorization and FP-Growth/Apriori for market baskets, plus XGBoost time-series models predicting next-purchase intervals at 62% accuracy across millions of records.',
     ],
     size: 'large',
   },
@@ -134,10 +138,10 @@ export const experience: Role[] = [
     period: '06/2026 — Present',
     focus: 'Sovereign inference with vLLM and llama.cpp, and open-weight models on Vertex AI.',
     points: [
-      'Local model deployment and serving: architecting sovereign on-premise and private-cloud inference engines with vLLM and llama.cpp, using AWQ and GGUF quantization for low latency and high token throughput.',
-      'GCP Model Garden and Vertex AI: deploying, fine-tuning and benchmarking foundational open-weight models to power high-scale enterprise workflows.',
-      'Inference optimisation: continuous batching, PagedAttention, KV-cache management and speculative decoding to cut compute cost and hit sub-second TTFT SLAs.',
-      'Production sovereign AI: enterprise-grade LLM runtimes inside customer-intelligence products, with zero data leakage, audit logging and EU AI Act compliance.',
+      'Local Model Deployment & Serving: architecting sovereign on-premise and private cloud inference engines using vLLM and llama.cpp with AWQ and GGUF quantization for ultra-low latency and maximum token throughput.',
+      'GCP Model Garden & Vertex AI: deploying, fine-tuning, and benchmarking foundational open-weight models via Google Cloud Platform Model Garden to power high-scale enterprise workflows.',
+      'Inference Optimization & Latency Reduction: implementing continuous batching, PagedAttention, KV cache management, and speculative decoding to slash compute costs and deliver sub-second TTFT SLAs.',
+      'Production Sovereign AI Workflows: delivering enterprise-grade LLM runtimes integrated into customer intelligence products with zero data leakage, audit logging, and EU AI Act compliance.',
     ],
   },
   {
@@ -147,10 +151,10 @@ export const experience: Role[] = [
     period: '11/2025 — 04/2026',
     focus: 'Multimodal evaluation, an LLM-agnostic architecture and an MCP + RAG assistant.',
     points: [
-      'Integrated multimodal AI evaluation across chat, email and audio into the flagship quality-monitoring SaaS platform.',
-      'Decoupled vendor lock-in with dynamic model routing across Mistral, OpenAI and Gemini.',
-      'Implemented PII redaction, audit telemetry and prompt-injection guardrails aligned with GDPR and the EU AI Act.',
-      'Built a Model Context Protocol server exposing platform APIs and an internal knowledge retrieval agent.',
+      'AI Services Integration: integrated multimodal AI evaluations across customer channels (chat, email, audio) into the flagship quality monitoring SaaS platform.',
+      'LLM-Agnostic Architecture: decoupled vendor locks to allow dynamic model routing across Mistral, OpenAI, and Gemini models.',
+      'EU AI Act & Security: implemented PII redaction pipelines, audit telemetry, and prompt-injection guardrails complying with the European AI Act.',
+      'MCP Server & RAG Agent: developed a Model Context Protocol server exposing platform APIs and an internal knowledge retrieval agent.',
     ],
   },
   {
@@ -160,10 +164,10 @@ export const experience: Role[] = [
     period: '03/2025 — 09/2025',
     focus: 'Computable contracts: multimodal parsing, graph intelligence and LLM observability.',
     points: [
-      'Built the core ingestion entry point that parses insurance contracts into structured semantic graphs.',
-      'Benchmarked 25+ document-parsing architectures and adopted multimodal GPT-4o with custom NID and TEDS scoring.',
-      'Modelled contractual obligations and entities in Kuzu and Neo4j for high-speed multi-hop queries.',
-      'Introduced Langfuse tracing for LLM execution, token economics and latency in Dockerised CI/CD workflows.',
+      'Computable Contracts Engine: built the core ingestion entry point parsing intricate insurance contracts into structured semantic graphs.',
+      '25+ Parser Benchmark & GPT-4o: benchmarked over 25 document parsing architectures; adopted multimodal GPT-4o with custom scoring (NID, TEDS).',
+      'Graph Intelligence: modeled contractual obligations and entities using Kuzu and Neo4j graph databases for high-speed multi-hop queries.',
+      'Production Observability: introduced Langfuse for tracing LLM execution, token economics, and latency in Dockerized CI/CD workflows.',
     ],
   },
   {
@@ -173,9 +177,9 @@ export const experience: Role[] = [
     period: '02/2021 — 08/2023',
     focus: 'Churn, upsell and forecasting models for international telecom carriers.',
     points: [
-      'Engineered a predictive retention pipeline that cut customer churn by 15%.',
-      'Raised customer engagement by 25% with market-basket analysis (Apriori, FP-Growth, matrix factorisation).',
-      'Built an XGBoost time-series pipeline predicting next-purchase intervals at 62% accuracy across millions of records.',
+      'Customer Churn Reduction: engineered predictive retention pipeline reducing customer turnover by 15% for international telecom carriers.',
+      'Upsell & Cross-Sell Systems: raised customer engagement by 25% through market-basket analysis (Apriori, FP-Growth, Matrix Factorization).',
+      'Forecasting & Similarity: built XGBoost time-series pipeline predicting next-purchase intervals with 62% accuracy across millions of records.',
     ],
   },
 ]
@@ -185,7 +189,8 @@ export const education = {
   school: 'EPITA — School of Engineering and Computer Science',
   location: 'Paris, France · Bac +5',
   period: '2023 — 2025',
-  detail: 'Neural network architectures, distributed data engineering, cloud platforms and statistical modelling.',
+  detail:
+    'Deep theoretical and applied curriculum encompassing neural network architectures, distributed data engineering, cloud platforms, and statistical modeling.',
 }
 
 export interface Capability {
@@ -197,13 +202,14 @@ export const capabilities: Capability[] = [
   {
     title: 'LLMs & deep learning',
     items: [
+      'LLMs',
       'vLLM',
       'llama.cpp',
       'Gemini',
       'Mistral',
       'GPT-4o',
-      'Prompt engineering',
-      'MCP',
+      'Prompt Engineering',
+      'MCP Protocol',
       'Hugging Face',
       'Transformers',
       'PyTorch',
@@ -213,7 +219,7 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'MLOps & engineering',
-    items: ['Local model deployment', 'Docker', 'FastAPI', 'Git', 'CI/CD', 'Airflow', 'Streamlit', 'Clean Architecture', 'Poetry', 'Linux', 'RabbitMQ'],
+    items: ['Local Model Deployment', 'Docker', 'FastAPI', 'Git', 'CI/CD', 'Airflow', 'Streamlit', 'Clean Architecture', 'Poetry', 'Linux', 'RabbitMQ'],
   },
   {
     title: 'Graphs & data',
@@ -221,7 +227,7 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'Cloud & infrastructure',
-    items: ['GCP Model Garden', 'Vertex AI', 'Google Cloud', 'AWS Cloud Practitioner', 'Azure (AZ-900)', 'Firestore'],
+    items: ['GCP Model Garden', 'Vertex AI', 'Google Cloud (GCP)', 'AWS Cloud Practitioner', 'Microsoft Azure (AZ-900)', 'Firestore'],
   },
 ]
 

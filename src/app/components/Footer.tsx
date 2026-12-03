@@ -68,6 +68,7 @@ export function Footer() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <input
                     required
+                    aria-label="Your name"
                     placeholder="Your name"
                     className={field}
                     value={form.name}
@@ -76,6 +77,7 @@ export function Footer() {
                   <input
                     required
                     type="email"
+                    aria-label="Email"
                     placeholder="Email"
                     className={field}
                     value={form.email}
@@ -84,6 +86,7 @@ export function Footer() {
                 </div>
                 <textarea
                   required
+                  aria-label="Message"
                   placeholder="What are you building?"
                   className={`${field} h-auto min-h-[140px] resize-none py-4`}
                   value={form.message}

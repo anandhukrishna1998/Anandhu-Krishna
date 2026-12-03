@@ -93,8 +93,10 @@
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
+      /* Stop looping effects instead of cycling them at 0.01ms. */
+      animation: none !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }
@@ -107,14 +109,6 @@
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 0.95;
-}
-
-@utility font-display-wide {
-  font-family: var(--font-display);
-  font-variation-settings: 'opsz' 96, 'wdth' 112;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 0.92;
 }
 
 @utility text-balance {

@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { MotionConfig, motion } from 'motion/react'
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
@@ -67,11 +67,13 @@ function Pages() {
 export function App() {
   return (
     <BrowserRouter>
-      <Preloader />
-      <ScrollManager />
-      <Nav />
-      <Pages />
-      <Footer />
+      <MotionConfig reducedMotion="user">
+        <Preloader />
+        <ScrollManager />
+        <Nav />
+        <Pages />
+        <Footer />
+      </MotionConfig>
     </BrowserRouter>
   )
 }

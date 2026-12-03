@@ -1,4 +1,4 @@
-import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { useRef, type ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
@@ -42,11 +42,18 @@ export function Reveal({ children, delay = 0, className, y = 24 }: { children: R
 /** An image that drifts slightly slower than the page while it scrolls past. */
 export function Parallax({ src, alt, className, strength = 8 }: { src: string; alt: string; className?: string; strength?: number }) {
   const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`])
   return (
     <div ref={ref} className={cx('image-frame relative', className)}>
-      <motion.img src={src} alt={alt} style={{ y }} className="absolute inset-0 size-full scale-[1.12] object-cover" loading="lazy" />
+      <motion.img
+        src={src}
+        alt={alt}
+        style={reduce ? undefined : { y }}
+        className="absolute inset-0 size-full scale-[1.12] object-cover"
+        loading="lazy"
+      />
     </div>
   )
 }
@@ -54,23 +61,32 @@ export function Parallax({ src, alt, className, strength = 8 }: { src: string; a
 /** A button that leans toward the cursor. */
 export function Magnetic({ children, className, strength = 0.3 }: { children: ReactNode; className?: string; strength?: number }) {
   const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 })
   const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 })
   return (
     <motion.div
       ref={ref}
-      style={{ x, y }}
+      style={reduce ? undefined : { x, y }}
       className={cx('inline-block', className)}
-      onMouseMove={(e) => {
-        const rect = ref.current?.getBoundingClientRect()
-        if (!rect) return
-        x.set((e.clientX - rect.left - rect.width / 2) * strength)
-        y.set((e.clientY - rect.top - rect.height / 2) * strength)
-      }}
-      onMouseLeave={() => {
-        x.set(0)
-        y.set(0)
-      }}
+      onMouseMove={
+        reduce
+          ? undefined
+          : (e) => {
+              const rect = ref.current?.getBoundingClientRect()
+              if (!rect) return
+              x.set((e.clientX - rect.left - rect.width / 2) * strength)
+              y.set((e.clientY - rect.top - rect.height / 2) * strength)
+            }
+      }
+      onMouseLeave={
+        reduce
+          ? undefined
+          : () => {
+              x.set(0)
+              y.set(0)
+            }
+      }
     >
       {children}
     </motion.div>
