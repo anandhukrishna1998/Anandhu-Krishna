@@ -23,11 +23,7 @@ export function Work() {
       <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <Lines as="h1" className="font-display text-[clamp(42px,9vw,140px)]" lines={[project.title]} />
         <Reveal delay={0.2} className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4">
-          <p>{project.summary}</p>
-          <p className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] text-faint">
-            <span className="round size-1.5 rounded-full bg-accent" />
-            {project.status}
-          </p>
+          {project.summary}
         </Reveal>
       </div>
 
@@ -46,9 +42,9 @@ export function Work() {
           <dl className="grid grid-cols-2 gap-x-6 gap-y-8 text-[14px] lg:grid-cols-1">
             {[
               ['Category', project.category],
-              ['Years', project.years],
               ['Context', project.context],
-              ['Role', project.role.join(', ')],
+              ['Years', project.years],
+              ['Stack', project.stack.join(' · ')],
             ].map(([label, value]) => (
               <div key={label} className="border-t border-line pt-3">
                 <dt className="text-muted">{label}</dt>
@@ -56,20 +52,40 @@ export function Work() {
               </div>
             ))}
           </dl>
-          <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent(`Access: ${project.title}`)}`}
-            className="mt-8 inline-flex h-12 items-center gap-2 rounded-[14px] bg-fg px-6 text-[14px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
-          >
-            Request access
-            <ArrowUpRight className="size-4" />
-          </a>
+          {project.link ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex h-12 items-center gap-2 rounded-[14px] bg-fg px-6 text-[14px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
+            >
+              View repository
+              <ArrowUpRight className="size-4" />
+            </a>
+          ) : (
+            <p className="mt-8 max-w-xs text-[13.5px] leading-relaxed text-faint">Code is internal — happy to walk through it.</p>
+          )}
         </Reveal>
         <div className="max-w-2xl">
-          <Reveal>
-            <p className="font-display text-pretty text-[26px] leading-[1.2] sm:text-[34px]">{site.accessNote}</p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <p className="mt-6 text-pretty text-[17px] leading-relaxed text-muted">{site.accessDetail}</p>
+          {project.body.map((paragraph, i) => (
+            <Reveal key={i} delay={i * 0.05}>
+              <p
+                className={`text-pretty leading-relaxed text-fg/90 ${
+                  i === 0 ? 'font-display text-[26px] leading-[1.2] sm:text-[34px]' : 'mt-6 text-[17px] text-muted'
+                }`}
+              >
+                {paragraph}
+              </p>
+            </Reveal>
+          ))}
+          <Reveal delay={0.15} className="mt-10 border-t border-line pt-6">
+            <p className="text-[13.5px] text-muted">
+              Want the walkthrough?{' '}
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent(`About ${project.title}`)}`} className="link-draw font-medium text-fg">
+                Ask me about {project.title}
+              </a>
+              .
+            </p>
           </Reveal>
         </div>
       </div>

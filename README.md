@@ -1,9 +1,10 @@
-# Anandhu Krishna — portfolio
+# Anandhu Krishna — AI engineer portfolio
 
-A personal site for a design engineer: a counted preloader, an oversized name, a
-disciplines marquee, a selected-work grid with parallax and a cursor-following
-label, an about teaser, an expanding services list, a notebook of writing,
-rotating notes, and a contact form that sends to an inbox.
+A personal site for an AI engineer in Paris: a counted preloader, an oversized
+name, a specialisms marquee, a selected-work grid with parallax and a
+cursor-following label, an experience timeline, an expanding capabilities list,
+a notebook of Medium posts, a "now" panel, and a contact form that sends to an
+inbox.
 
 ## Run it
 
@@ -17,37 +18,32 @@ bun test
 
 ## Make it yours
 
-- `src/data/site.ts` is the whole site: name, location, the hero line, selected
-  work, services, notes, the notebook, trajectory and socials. The identity, the
-  hero copy, the work one-liners, the notebook entries and the investing
-  paragraph come from anandhukrishna.com. The service blurbs and the access note
-  were written for this build, so read them once before publishing.
-- The selected work is thin on purpose. Most of it is under agreement, so each
-  entry carries its public one-liner and the site offers access by request
-  rather than inventing a case study. Images live in `public/images`; each
-  project has one cover and the case-study page crops it for detail shots.
-- His live site leaves X and LinkedIn as empty `#` links, so only GitHub and the
-  email address are linked here. Add the rest in `site.socials` when you have
-  them.
-- The notebook links to the live notes on anandhukrishna.com until those are
-  rebuilt inside this site.
+- `src/data/site.ts` is the whole site: identity, contact details and socials,
+  the four projects, the experience timeline and its highlights, education, the
+  capability groups, the Medium posts and the "now" panel. The content is his,
+  taken from anandhukrishna.dev — change it here and every page follows.
 - `src/app/pages/*` are the three pages; `src/app/components/motion.tsx` holds
   the reusable animation pieces (masked line reveals, parallax, magnetic buttons).
 - `src/styles.css` holds the tokens: a paper canvas, ink text, one electric
   accent, Bricolage Grotesque for display type. Everything rounded is a squircle
   via `corner-shape`; true circles use `.round`.
+- Images in `public/images` are placeholders — the portrait especially. Each
+  project has one cover and the case-study page crops it for detail shots until
+  real screenshots exist.
+- The CV button points at `anandhukrishna.dev/assets/Anandhu_Krishna_CV.pdf`;
+  swap `site.cv` when the PDF lives on this site.
 
 ## Contact form
 
 The Worker receives the form at `/api/contact` and forwards the message to
-`ak@anandhukrishna.com` through [Resend](https://resend.com). Copy
+`anandhukrishna091@gmail.com` through [Resend](https://resend.com). Copy
 `.dev.vars.example` to `.dev.vars` for local development, and set the same names
 in Sites → Secrets when deployed:
 
 ```sh
-RESEND_API_KEY=re_...                      # required to send
-CONTACT_TO=ak@anandhukrishna.com           # optional, this is the default
-CONTACT_FROM=Portfolio <hello@yourdomain>  # optional; verify the domain in Resend
+RESEND_API_KEY=re_...                          # required to send
+CONTACT_TO=anandhukrishna091@gmail.com         # optional, this is the default
+CONTACT_FROM=Portfolio <hello@yourdomain>      # optional; verify the domain in Resend
 ```
 
 Without a key the endpoint answers 503 and the form says it is not connected,

@@ -27,7 +27,7 @@ test('oversized requests and unknown API routes never fall through to HTML', asy
 test('without an email key the form says it is not connected instead of pretending', async () => {
   const response = await app.request(contact, post(valid), env)
   expect(response.status).toBe(503)
-  expect((await response.json()).error).toContain('ak@anandhukrishna.com')
+  expect((await response.json()).error).toContain('anandhukrishna091@gmail.com')
 })
 
 test('a configured form forwards the message to the inbox through the email API', async () => {
@@ -46,7 +46,7 @@ test('a configured form forwards the message to the inbox through the email API'
     expect(sent).toHaveLength(1)
     expect(sent[0].url).toBe('https://api.resend.com/emails')
     const payload = JSON.parse(sent[0].body) as { to: string[]; reply_to: string; text: string }
-    expect(payload.to).toEqual(['ak@anandhukrishna.com'])
+    expect(payload.to).toEqual(['anandhukrishna091@gmail.com'])
     expect(payload.reply_to).toBe('you@example.com')
     expect(payload.text).toContain('Hello from the form')
   } finally {

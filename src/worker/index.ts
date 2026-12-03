@@ -32,14 +32,14 @@ app.post('/api/contact', async (c) => {
   }
 
   const key = c.env.RESEND_API_KEY
-  if (!key) return c.json({ error: 'The form is not connected yet. Email ak@anandhukrishna.com instead.' }, 503)
+  if (!key) return c.json({ error: 'The form is not connected yet. Email anandhukrishna091@gmail.com instead.' }, 503)
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
     body: JSON.stringify({
       from: c.env.CONTACT_FROM ?? 'Portfolio <onboarding@resend.dev>',
-      to: [c.env.CONTACT_TO ?? 'ak@anandhukrishna.com'],
+      to: [c.env.CONTACT_TO ?? 'anandhukrishna091@gmail.com'],
       reply_to: email,
       subject: `New enquiry from ${name.trim()}`,
       text: `${name.trim()} <${email}>\n\n${message.trim()}\n`,
@@ -52,7 +52,7 @@ app.post('/api/contact', async (c) => {
       response?.status,
       response ? await response.text().catch(() => '') : 'network error',
     )
-    return c.json({ error: 'Could not send the message. Email ak@anandhukrishna.com instead.' }, 502)
+    return c.json({ error: 'Could not send the message. Email anandhukrishna091@gmail.com instead.' }, 502)
   }
 
   return c.json({ ok: true })

@@ -42,7 +42,7 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
           </div>
           <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-bg/85 px-3 py-1.5 text-[11.5px] font-medium text-fg backdrop-blur-sm">
             <span className="round size-1.5 rounded-full bg-accent" />
-            {project.status}
+            {project.context}
           </span>
           <motion.span
             aria-hidden

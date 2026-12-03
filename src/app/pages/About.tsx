@@ -1,12 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { site, stats, trajectory, whoami } from '../../data/site'
+import { education, experience, site, stats, whoami } from '../../data/site'
 import { Lines, Parallax, Reveal } from '../components/motion'
 
 export function About() {
   return (
     <article className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-36">
-      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['The short version.']} />
+      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['Curating knowledge.', 'Zero syntax errors.']} />
       <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
         <Reveal className="min-w-0">
           <Parallax src="/images/portrait.jpg" alt={site.name} className="aspect-[3/4] rounded-image" strength={6} />
@@ -20,35 +20,69 @@ export function About() {
               </li>
             ))}
           </ul>
+          <a
+            href={site.cv}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-[13px] border border-line-strong px-5 text-[14px] font-medium transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+          >
+            Full CV (PDF)
+            <ArrowUpRight className="size-4" />
+          </a>
         </Reveal>
         <div className="min-w-0">
           <Reveal className="text-pretty text-[19px] leading-relaxed sm:text-[22px]">
-            <p>I’m a designer first. I learned to build because I didn’t want to hand my work to someone else and hope it survived the trip.</p>
+            <p>
+              I’m an AI engineer working at the intersection of large language models, autonomous agentic workflows and scalable machine learning —
+              turning research prototypes into high-performance, enterprise-grade production.
+            </p>
           </Reveal>
           <Reveal delay={0.1} className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-muted">
             <p>
-              Close to a decade designing products for other people. The engineering came later, out of impatience, and it stuck. Now I work front to
-              back — the interface, the system beneath it, and the small decisions nobody notices until they are wrong.
+              I did my Master’s at EPITA Paris in Computer Science (Data Science & Analysis), and since then I have designed and operated production AI
+              systems at Hubicus (Ipsos BVA), AXA Group Operations and 6D Technologies — from sovereign inference engines to knowledge graphs and
+              churn models.
             </p>
             <p>
-              I care more about how a thing feels than what it’s built with. Most of what I make isn’t public — under agreement, unfinished, or better
-              shown in person — so this site shows less than I’d like. Ask, and I’ll show you.
+              I’m based in {site.location}, and I work in English, French and Malayalam. Most of what I build lives inside products rather than on a
+              demo page, so the projects here are the ones whose code can be shared.
             </p>
           </Reveal>
 
           <Reveal delay={0.15} className="mt-16">
-            <h2 className="text-[14px] text-muted">Trajectory</h2>
+            <h2 className="text-[14px] text-muted">Experience</h2>
             <ol className="mt-4 divide-y divide-line border-y border-line">
-              {trajectory.map((entry) => (
-                <li key={entry.title} className="grid gap-1 py-5 sm:grid-cols-[160px_1fr]">
-                  <span className="text-[14px] tabular-nums text-faint">{entry.period}</span>
-                  <span>
-                    <span className="block text-[16px] font-medium">{entry.title}</span>
-                    <span className="block text-[14.5px] text-muted">{entry.detail}</span>
-                  </span>
+              {experience.map((role) => (
+                <li key={`${role.company}-${role.period}`} className="py-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <span className="text-[16px] font-medium">{role.title}</span>
+                    <span className="text-[13px] tabular-nums text-faint">{role.period}</span>
+                  </div>
+                  <p className="mt-1 text-[14.5px] text-muted">
+                    {role.company} · {role.location}
+                  </p>
+                  <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-4 text-[14.5px] leading-relaxed text-muted">
+                    {role.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ol>
+          </Reveal>
+
+          <Reveal delay={0.15} className="mt-12">
+            <h2 className="text-[14px] text-muted">Education</h2>
+            <div className="mt-4 border-y border-line py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <span className="text-[16px] font-medium">{education.degree}</span>
+                <span className="text-[13px] tabular-nums text-faint">{education.period}</span>
+              </div>
+              <p className="mt-1 text-[14.5px] text-muted">
+                {education.school} · {education.location}
+              </p>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{education.detail}</p>
+            </div>
           </Reveal>
 
           <Reveal delay={0.2} className="mt-16 min-w-0">

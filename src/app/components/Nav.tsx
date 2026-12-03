@@ -63,13 +63,13 @@ export function Nav() {
         </Link>
         <nav className="flex items-center gap-3 sm:gap-6">
           {link('/#work', 'Work')}
-          {link('/#writing', 'Writing', 'hidden sm:inline')}
+          {link('/#experience', 'Experience', 'hidden sm:inline')}
           {link('/about', 'About')}
           <a href={`mailto:${site.email}`} className="link-draw text-[13px] text-muted transition-colors hover:text-fg sm:text-[14px]">
             Contact
           </a>
           <span className="hidden whitespace-nowrap text-[13px] tabular-nums text-faint md:inline">
-            {site.location} {time}
+            {site.city} {time}
           </span>
         </nav>
       </div>

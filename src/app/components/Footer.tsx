@@ -37,22 +37,23 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
           <div>
-            <Lines
-              as="h2"
-              className="font-display text-[clamp(48px,8vw,120px)]"
-              lines={['Let’s build', <>something <span className="text-accent">good</span></>]}
-            />
+            <Lines as="h2" className="font-display text-[clamp(44px,7.5vw,112px)]" lines={['Let’s build', <>intelligent <span className="text-accent">realities</span></>]} />
             <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
               <Magnetic>
                 <a
                   href={`mailto:${site.email}`}
-                  className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-7 text-[16px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
+                  className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-6 text-[15px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
                 >
                   {site.email}
                   <ArrowUpRight className="size-4" />
                 </a>
               </Magnetic>
-              <p className="text-[14px] text-muted">Currently building {site.currently.title}</p>
+              <a href={site.phoneHref} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
+                {site.phone}
+              </a>
+            </Reveal>
+            <Reveal delay={0.25} className="mt-5 max-w-md text-pretty text-[14px] leading-relaxed text-muted">
+              <p>{site.availability}</p>
             </Reveal>
           </div>
 

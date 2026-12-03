@@ -1,39 +1,36 @@
 // Everything about Anandhu lives here. The pages read from this file.
 //
-// Where the copy comes from: the name, hero line, intro, facts, selected work
-// one-liners, notebook entries and investing paragraph are his, taken from
-// anandhukrishna.com. The service blurbs and the access note are written for
-// this build — read them once against your own words before publishing.
+// The content comes from anandhukrishna.dev (his AI-engineering portfolio):
+// the hero copy, the roles and their highlights, the four projects, the skill
+// groups, the languages and the links. Nothing here is invented; when a fact
+// changes, change it here and every page follows.
 //
-// The selected work is deliberately thin. Most of it is under agreement or
-// unfinished, so each entry carries its public one-liner and the site offers
-// access by request instead of inventing a case study.
-//
-// Images in public/images are placeholders; swap them for real shots.
+// Images in public/images are placeholders — swap them for real shots.
 
 export const site = {
   name: 'Anandhu Krishna',
-  location: 'India',
-  timezone: 'Asia/Kolkata',
-  email: 'ak@anandhukrishna.com',
-  currently: { label: 'Currently building', title: 'Atlas', slug: 'atlas' },
-  headline: 'I design it, then I build it.',
+  city: 'Paris',
+  location: 'Paris, France',
+  timezone: 'Europe/Paris',
+  email: 'anandhukrishna091@gmail.com',
+  phone: '+33 07 80 86 43 13',
+  phoneHref: 'tel:+330780864313',
+  cv: 'https://anandhukrishna.dev/assets/Anandhu_Krishna_CV.pdf',
+  headline: 'AI Engineer & Data Scientist',
   intro:
-    'I’m Anandhu — a design engineer. A designer who ships. I take products from an empty file to production: the interface, the system underneath, and the code that holds it together. I also back a few early-stage teams worth backing.',
-  facts: ['~10 yrs design', 'ships production code', 'angel investor', 'based in India'],
-  // His site leaves X and LinkedIn as empty links; these are the ones that go somewhere.
+    'I architect intelligent systems at the intersection of large language models, autonomous agentic workflows and scalable machine learning — turning research prototypes into high-performance, enterprise-grade production.',
+  facts: ['LLMs & agentic AI', 'vLLM · llama.cpp', 'GCP Vertex AI', 'Paris, France'],
+  currently: { label: 'Currently', title: 'AI Engineer at Hubicus (Ipsos BVA)', href: '/#experience' },
+  availability:
+    'Open to high-impact AI engineering, agentic architecture research and technical consultancy — in Paris and globally.',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/getferel' },
-    { label: 'Email', href: 'mailto:ak@anandhukrishna.com' },
+    { label: 'GitHub', href: 'https://github.com/anandhukrishna1998' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anandhu-krishna-84ba28b6/' },
+    { label: 'Medium', href: 'https://medium.com/@anandhukrishna091' },
+    { label: 'X', href: 'https://twitter.com/Anandhu96941332' },
+    { label: 'Email', href: 'mailto:anandhukrishna091@gmail.com' },
   ],
-  marquee: ['Design engineering', 'Product design', 'Design systems', 'Front-end', 'AI products', 'Angel investing'],
-  investing: {
-    headline: 'I back founders.',
-    body: 'Small cheques, early, before the story is obvious. I’m not a fund and I’m in no hurry — I look for people building something I wish already existed. If that’s you, write to me.',
-  },
-  accessNote: 'Most of this isn’t public — under agreement, unfinished, or better shown in person.',
-  accessDetail:
-    'What is public is a cover and a crop of it. The files, the decisions and the working product I show in person or under agreement.',
+  marquee: ['LLMs & agentic AI', 'vLLM · llama.cpp', 'Agentic RAG', 'Knowledge graphs', 'MLOps', 'GCP Vertex AI'],
 }
 
 export interface Project {
@@ -45,138 +42,240 @@ export interface Project {
   cover: string
   tint: string
   summary: string
-  status: 'In progress' | 'Restricted'
-  role: string[]
+  stack: string[]
+  body: string[]
+  link?: string
   size: 'large' | 'small'
 }
 
 export const projects: Project[] = [
   {
-    slug: 'atlas',
-    title: 'Atlas',
-    category: 'AI product',
-    context: 'Founder',
-    years: 'Now',
-    cover: '/images/nocturne.jpg',
-    tint: '#ded9e8',
-    summary: 'An AI product I’m building right now. The big one.',
-    status: 'In progress',
-    role: ['Product', 'Design + build'],
+    slug: 'computable-contracts',
+    title: 'Computable contracts',
+    category: 'Enterprise AI',
+    context: 'AXA Group Operations',
+    years: '2025',
+    cover: '/images/fold.jpg',
+    tint: '#e8e2d6',
+    summary: 'Turning insurance contracts into computable knowledge graphs with multimodal LLMs.',
+    stack: ['GPT-4o', 'Neo4j', 'Kuzu', 'Langfuse', 'Docker', 'Clean Architecture'],
+    body: [
+      'The production entry module for AXA’s Computable Contracts platform: contracts go in as documents and come out as structured semantic graphs.',
+      'It began with a benchmark of 25+ document-parsing architectures. Multimodal GPT-4o won, scored with custom NID and TEDS metrics, and obligations and entities are modelled in Kuzu and Neo4j for fast multi-hop queries.',
+      'Langfuse traces every LLM call — tokens, cost, latency — inside Dockerised CI/CD, and Clean Architecture keeps the parsers swappable.',
+    ],
+    link: 'https://github.com/anandhukrishna1998/insurance_contracts_llm',
     size: 'large',
   },
   {
-    slug: 'field',
-    title: 'Field',
-    category: 'Tools',
-    context: 'Self-initiated',
-    years: 'Ongoing',
+    slug: 'mcp-rag-agent',
+    title: 'MCP server & RAG agent',
+    category: 'Agentic AI',
+    context: 'Hubicus (Ipsos BVA)',
+    years: '2026',
     cover: '/images/meridian.jpg',
     tint: '#dbe0f5',
-    summary: 'A tool I built for myself that outgrew its purpose.',
-    status: 'Restricted',
-    role: ['Design + build'],
+    summary: 'An MCP server and retrieval agent that answer questions from enterprise knowledge.',
+    stack: ['MCP', 'RAG', 'FastAPI', 'Vector DB', 'Guardrails', 'EU AI Act'],
+    body: [
+      'An enterprise Model Context Protocol server that exposes the SaaS platform’s endpoints, plus an autonomous RAG agent that retrieves and answers from internal knowledge.',
+      'Prompt-injection guardrails, PII redaction and audit telemetry keep it inside GDPR and the EU AI Act, with FastAPI and a vector store underneath.',
+    ],
+    link: 'https://github.com/anandhukrishna1998/Llm_Projects/tree/main/chatbot',
     size: 'small',
   },
   {
-    slug: 'client-work',
-    title: 'Client work',
-    category: 'Product systems',
-    context: 'Clients',
-    years: '2017 — now',
+    slug: 'zero-shot-llms',
+    title: 'Zero-shot LLMs',
+    category: 'Research',
+    context: 'EPITA · Deep learning',
+    years: '2025',
+    cover: '/images/nocturne.jpg',
+    tint: '#d8d4e4',
+    summary: 'What actually moves zero-shot generalisation in large language models.',
+    stack: ['Transformers', 'PyTorch', 'Hugging Face', 'PEFT', 'Zero-shot'],
+    body: [
+      'An experimental study of what moves zero-shot generalisation: prompt heuristics, parameter-efficient fine-tuning and attention representations.',
+      'Evaluated across domain-specific NLP benchmarks with PyTorch, Transformers and Hugging Face.',
+    ],
+    link: 'https://github.com/xenablgn/DSA7-AL-Final',
+    size: 'small',
+  },
+  {
+    slug: 'churn-engine',
+    title: 'Churn & upsell engine',
+    category: 'Big data',
+    context: '6D Technologies',
+    years: '2021 — 2023',
     cover: '/images/kite.jpg',
     tint: '#d9e6dc',
-    summary: 'Product and design work, 2017 to now. Most of it under agreement.',
-    status: 'Restricted',
-    role: ['Product', 'Design systems'],
-    size: 'small',
-  },
-  {
-    slug: 'experiments',
-    title: 'Experiments',
-    category: 'Open source',
-    context: 'Side projects',
-    years: 'Ongoing',
-    cover: '/images/aurora.jpg',
-    tint: '#efe4d8',
-    summary: 'Side projects and small things I build to think.',
-    status: 'Restricted',
-    role: ['Open source', 'Play'],
+    summary: 'Predictive churn and upsell for millions of telecom subscribers.',
+    stack: ['XGBoost', 'Matrix factorisation', 'FP-Growth', 'Time series', 'Big data'],
+    body: [
+      'A telecom machine-learning pipeline that cut churn by 15% and lifted engagement by 25% for international carriers.',
+      'Matrix factorisation and FP-Growth/Apriori for market baskets, plus XGBoost time-series models predicting next-purchase intervals at 62% accuracy across millions of records.',
+    ],
     size: 'large',
   },
 ]
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)
 
-export const services = [
+export interface Role {
+  company: string
+  title: string
+  location: string
+  period: string
+  focus: string
+  points: string[]
+}
+
+export const experience: Role[] = [
   {
-    title: 'Design engineering',
-    body: 'The interface, the system underneath, and the code that holds it together. One pair of hands, from an empty file to production.',
+    company: 'Hubicus (Ipsos BVA)',
+    title: 'AI Engineer',
+    location: 'Paris, France',
+    period: '06/2026 — Present',
+    focus: 'Sovereign inference with vLLM and llama.cpp, and open-weight models on Vertex AI.',
+    points: [
+      'Local model deployment and serving: architecting sovereign on-premise and private-cloud inference engines with vLLM and llama.cpp, using AWQ and GGUF quantization for low latency and high token throughput.',
+      'GCP Model Garden and Vertex AI: deploying, fine-tuning and benchmarking foundational open-weight models to power high-scale enterprise workflows.',
+      'Inference optimisation: continuous batching, PagedAttention, KV-cache management and speculative decoding to cut compute cost and hit sub-second TTFT SLAs.',
+      'Production sovereign AI: enterprise-grade LLM runtimes inside customer-intelligence products, with zero data leakage, audit logging and EU AI Act compliance.',
+    ],
   },
   {
-    title: 'Product design',
-    body: 'Close to a decade designing products for other people: flows, interface, and the decisions nobody notices until they are wrong.',
+    company: 'Hubicus (Ipsos BVA, Customer Insights)',
+    title: 'AI Engineer Intern',
+    location: 'Paris, France',
+    period: '11/2025 — 04/2026',
+    focus: 'Multimodal evaluation, an LLM-agnostic architecture and an MCP + RAG assistant.',
+    points: [
+      'Integrated multimodal AI evaluation across chat, email and audio into the flagship quality-monitoring SaaS platform.',
+      'Decoupled vendor lock-in with dynamic model routing across Mistral, OpenAI and Gemini.',
+      'Implemented PII redaction, audit telemetry and prompt-injection guardrails aligned with GDPR and the EU AI Act.',
+      'Built a Model Context Protocol server exposing platform APIs and an internal knowledge retrieval agent.',
+    ],
   },
   {
-    title: 'Design systems',
-    body: 'The system beneath the screens, built so a product stays coherent as it grows.',
+    company: 'AXA Group Operations',
+    title: 'AI/ML Engineer Intern',
+    location: 'Paris, France',
+    period: '03/2025 — 09/2025',
+    focus: 'Computable contracts: multimodal parsing, graph intelligence and LLM observability.',
+    points: [
+      'Built the core ingestion entry point that parses insurance contracts into structured semantic graphs.',
+      'Benchmarked 25+ document-parsing architectures and adopted multimodal GPT-4o with custom NID and TEDS scoring.',
+      'Modelled contractual obligations and entities in Kuzu and Neo4j for high-speed multi-hop queries.',
+      'Introduced Langfuse tracing for LLM execution, token economics and latency in Dockerised CI/CD workflows.',
+    ],
   },
   {
-    title: 'AI products',
-    body: 'What I am building now: Atlas, an AI product of my own.',
+    company: '6D Technologies',
+    title: 'Data Scientist',
+    location: 'Bangalore, India',
+    period: '02/2021 — 08/2023',
+    focus: 'Churn, upsell and forecasting models for international telecom carriers.',
+    points: [
+      'Engineered a predictive retention pipeline that cut customer churn by 15%.',
+      'Raised customer engagement by 25% with market-basket analysis (Apriori, FP-Growth, matrix factorisation).',
+      'Built an XGBoost time-series pipeline predicting next-purchase intervals at 62% accuracy across millions of records.',
+    ],
   },
 ]
 
-// Notes to self: three lines of his that hold the work together. These rotate
-// in the dark panel on the home page, in his own voice rather than as quotes
-// from clients.
-export const notes = [
-  { label: 'on taste', quote: 'I care more about how a thing feels than what it’s built with.' },
-  { label: 'on impatience', quote: 'The engineering came later, out of impatience, and it stuck.' },
-  { label: 'on the details', quote: 'The small decisions nobody notices until they’re wrong.' },
+export const education = {
+  degree: 'MSc Computer Science — Data Science & Analysis',
+  school: 'EPITA — School of Engineering and Computer Science',
+  location: 'Paris, France · Bac +5',
+  period: '2023 — 2025',
+  detail: 'Neural network architectures, distributed data engineering, cloud platforms and statistical modelling.',
+}
+
+export interface Capability {
+  title: string
+  items: string[]
+}
+
+export const capabilities: Capability[] = [
+  {
+    title: 'LLMs & deep learning',
+    items: [
+      'vLLM',
+      'llama.cpp',
+      'Gemini',
+      'Mistral',
+      'GPT-4o',
+      'Prompt engineering',
+      'MCP',
+      'Hugging Face',
+      'Transformers',
+      'PyTorch',
+      'Langfuse',
+      'RAG',
+    ],
+  },
+  {
+    title: 'MLOps & engineering',
+    items: ['Local model deployment', 'Docker', 'FastAPI', 'Git', 'CI/CD', 'Airflow', 'Streamlit', 'Clean Architecture', 'Poetry', 'Linux', 'RabbitMQ'],
+  },
+  {
+    title: 'Graphs & data',
+    items: ['Neo4j', 'Kuzu', 'Pandas', 'NumPy', 'SciPy', 'Dask', 'SQL', 'BigQuery'],
+  },
+  {
+    title: 'Cloud & infrastructure',
+    items: ['GCP Model Garden', 'Vertex AI', 'Google Cloud', 'AWS Cloud Practitioner', 'Azure (AZ-900)', 'Firestore'],
+  },
 ]
 
-// The notebook links to the live notes until they are rebuilt inside this site.
 export const writing = [
   {
     index: '03',
-    title: 'When systems beat snapshots',
-    blurb: 'Why the repeatable outlasts the clever one-off.',
-    meta: 'Mar 2026 · 4 min',
-    href: 'https://anandhukrishna.com/notes/when-systems-beat-snapshots.html',
+    title: 'Rerankers in French vs English',
+    blurb: 'Quality, self-hosting and how to choose — most rerankers are built and benchmarked in English.',
+    meta: 'Nov 2026',
+    href: 'https://medium.com/@anandhukrishna091/rerankers-in-french-vs-english-quality-self-hosting-and-how-to-choose-part-2-of-2-c9657dc97bc2',
   },
   {
     index: '02',
-    title: 'Small experiments, clear answers',
-    blurb: 'Learning fast without burning the runway.',
-    meta: 'Mar 2026 · 4 min',
-    href: 'https://anandhukrishna.com/notes/small-experiments.html',
+    title: 'The best rerankers in 2026',
+    blurb: 'Twenty-plus rerankers, one question: which one should you actually use?',
+    meta: 'Oct 2026',
+    href: 'https://medium.com/@anandhukrishna091/the-best-rerankers-in-2026-paid-apis-vs-open-source-part-1-of-2-efec63f7108d',
   },
   {
     index: '01',
-    title: 'A short playbook for sprints that deliver',
-    blurb: 'The checklist I actually use.',
-    meta: 'Mar 2026 · 5 min',
-    href: 'https://anandhukrishna.com/notes/design-sprints-playbook.html',
+    title: 'I stress-tested 13 open-source LLMs',
+    blurb: 'A single CPU, a single GPU, quantized models and what actually fits where.',
+    meta: 'Aug 2026',
+    href: 'https://medium.com/@anandhukrishna091/i-stress-tested-13-open-source-llms-on-a-single-cpu-and-a-single-gpu-676d575a8f35',
   },
 ]
 
-export const trajectory = [
-  { period: 'Now', title: 'Founder, Atlas', detail: 'An AI product in the making. The big one' },
-  { period: '2017 to now', title: 'Client work', detail: 'Product and design work, most of it under agreement' },
-  { period: 'Ongoing', title: 'Angel investing', detail: 'Small cheques, early, before the story is obvious' },
-]
+export const now = {
+  label: 'Now',
+  role: 'AI Engineer at Hubicus (Ipsos BVA)',
+  body: 'Sovereign inference engines with vLLM and llama.cpp, open-weight models on Vertex AI, and enterprise LLM runtimes with zero data leakage and EU AI Act compliance.',
+}
 
 export const stats = [
-  ['~10', 'years designing'],
-  ['2017', 'client work since'],
-  ['2', 'products of my own'],
+  ['2021', 'shipping ML since'],
+  ['4', 'AI roles, two countries'],
+  ['MSc', 'EPITA Paris'],
 ]
 
-export const whoami = [
-  { key: 'role', value: "'design engineer'" },
-  { key: 'builds', value: "['interfaces', 'systems', 'products']" },
-  { key: 'invests', value: 'true', note: '// early, small cheques' },
-  { key: 'based', value: "'India'" },
-  { key: 'status', value: "'shipping Atlas'" },
-  { key: 'reach', value: "'ak@anandhukrishna.com'" },
+export interface WhoamiLine {
+  key: string
+  value: string
+  note?: string
+}
+
+export const whoami: WhoamiLine[] = [
+  { key: 'role', value: "'AI engineer'" },
+  { key: 'builds', value: "['LLM runtimes', 'RAG agents', 'knowledge graphs']" },
+  { key: 'stack', value: "['vLLM', 'llama.cpp', 'Vertex AI', 'PyTorch']" },
+  { key: 'based', value: "'Paris, France'" },
+  { key: 'status', value: "'shipping sovereign inference'" },
+  { key: 'reach', value: "'anandhukrishna091@gmail.com'" },
 ]
