@@ -3,7 +3,7 @@ import { ArrowUpRight, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { projects, services, site, testimonials } from '../../data/site'
+import { notes, projects, services, site, writing } from '../../data/site'
 import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
 import { cx } from '../lib/cx'
@@ -17,6 +17,16 @@ export function Home() {
       <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
         <HeroField />
         <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1, ease }} className="mb-7">
+            <Link
+              to={`/work/${site.currently.slug}`}
+              className="link-draw inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-fg"
+            >
+              <span className="round size-1.5 rounded-full bg-accent" />
+              {site.currently.label} — {site.currently.title}
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+          </motion.div>
           <h1 className="font-display text-[clamp(64px,13.5vw,210px)]">
             {site.name.split(' ').map((word, i) => (
               <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
@@ -26,8 +36,28 @@ export function Home() {
               </span>
             ))}
           </h1>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease }} className="mt-10 border-t border-fg/15 pt-6">
-            <p className="max-w-md text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">{site.intro}</p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.6, ease }}
+            className="font-display mt-6 text-[clamp(21px,2.6vw,36px)] text-fg"
+          >
+            {site.headline}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.78, ease }}
+            className="mt-9 border-t border-fg/15 pt-6"
+          >
+            <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+              <p className="max-w-md text-pretty text-[17px] leading-relaxed text-muted sm:text-[18px]">{site.intro}</p>
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[13px] text-muted lg:justify-items-end lg:text-right">
+                {site.facts.map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -46,9 +76,14 @@ export function Home() {
 
       {/* Work */}
       <section id="work" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
-        <div className="flex items-end justify-between">
-          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Selected work']} />
-          <Reveal className="hidden text-[14px] text-muted sm:block">{projects.length} projects, 2024 to now</Reveal>
+        <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Selected work.']} />
+        <div className="mt-6 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <Reveal className="max-w-xl text-pretty text-[15px] leading-relaxed text-muted">
+            <p>Most of it isn’t public — under agreement, unfinished, or better shown in person. Access by request.</p>
+          </Reveal>
+          <Reveal delay={0.1} className="shrink-0 text-[13px] tabular-nums text-faint">
+            {projects.length} entries, 2017 to now
+          </Reveal>
         </div>
         <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
           {projects.map((p, i) => (
@@ -67,13 +102,14 @@ export function Home() {
             <Lines
               as="h2"
               className="font-display text-balance text-[40px] sm:text-[56px] lg:text-[64px]"
-              lines={['I make the thing', 'and the thing', 'around the thing']}
+              lines={['Designer first,', 'builder by', 'impatience']}
             />
             <Reveal delay={0.2} className="mt-8 max-w-xl text-pretty text-[17px] leading-relaxed text-muted">
               <p>
-                Brands need products, products need websites, and websites need someone who cares about the last pixel and the first impression equally. I have spent ten years learning to do all three well, so clients do not have to explain their idea three times.
+                I learned to build because I didn’t want to hand my work to someone else and hope it survived the trip. Close to a decade later I
+                work front to back: the interface, the system beneath it, and the small decisions nobody notices until they are wrong.
               </p>
-              <p className="mt-4">I work independently, usually with one or two clients at a time, from a studio in {site.location}.</p>
+              <p className="mt-4">I care more about how a thing feels than what it’s built with. Based in {site.location}, usually on one big thing at a time.</p>
             </Reveal>
             <Reveal delay={0.3} className="mt-8">
               <Link to="/about" className="link-draw inline-flex items-center gap-1.5 text-[15px] font-medium">
@@ -89,18 +125,73 @@ export function Home() {
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div>
-            <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['What I do']} />
+            <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['What I do.']} />
             <Reveal delay={0.1} className="mt-4 max-w-xs text-[15px] text-muted">
-              Four things, done properly. Most projects are two of them.
+              Front to back, in one pair of hands. Most projects are two of these.
             </Reveal>
           </div>
           <Services />
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Notebook */}
+      <section id="writing" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
+        <div className="flex items-end justify-between gap-8">
+          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['The notebook.']} />
+          <Reveal className="hidden max-w-[280px] text-right text-[13.5px] leading-snug text-muted sm:block">
+            On design, building, and the space between. Written to think, not to perform.
+          </Reveal>
+        </div>
+        <ul className="mt-12 border-t border-line">
+          {writing.map((note) => (
+            <li key={note.title} className="border-b border-line">
+              <a
+                href={note.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group grid items-center gap-2 py-7 sm:grid-cols-[56px_1fr_auto] sm:gap-6"
+              >
+                <span className="text-[13px] tabular-nums text-faint">{note.index}</span>
+                <span>
+                  <span className="font-display block text-[26px] transition-colors group-hover:text-accent sm:text-[34px]">{note.title}</span>
+                  <span className="mt-1 block text-[14.5px] text-muted">{note.blurb}</span>
+                </span>
+                <span className="flex items-center gap-4 text-[13px] text-faint">
+                  {note.meta}
+                  <span className="grid size-9 shrink-0 place-items-center rounded-[12px] border border-line-strong transition-colors duration-300 group-hover:border-fg group-hover:bg-fg group-hover:text-bg">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Notes to self */}
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
-        <Testimonials />
+        <Notes />
+      </section>
+
+      {/* Investing */}
+      <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
+        <div className="grid gap-8 border-t border-line pt-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div>
+            <p className="text-[13.5px] text-muted">Investing</p>
+            <Lines as="h2" className="font-display mt-4 text-[40px] sm:text-[56px]" lines={[site.investing.headline]} />
+          </div>
+          <div className="lg:pt-8">
+            <Reveal>
+              <p className="max-w-xl text-pretty text-[17px] leading-relaxed text-muted">{site.investing.body}</p>
+            </Reveal>
+            <Reveal delay={0.1} className="mt-6">
+              <a href={`mailto:${site.email}?subject=What%20I%27m%20building`} className="link-draw inline-flex items-center gap-1.5 text-[15px] font-medium">
+                Write to me
+                <ArrowUpRight className="size-4" />
+              </a>
+            </Reveal>
+          </div>
+        </div>
       </section>
     </>
   )
@@ -133,14 +224,27 @@ function Services() {
           <li key={s.title} className="border-b border-line">
             <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="group flex w-full items-center gap-6 py-7 text-left">
               <span className="w-10 shrink-0 text-[14px] tabular-nums text-faint">0{i + 1}</span>
-              <span className={cx('font-display flex-1 text-[32px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/60 group-hover:text-fg')}>{s.title}</span>
-              <span className={cx('grid size-10 shrink-0 place-items-center rounded-[12px] border border-line-strong transition-colors duration-300', isOpen && 'border-fg bg-fg text-bg')}>
+              <span className={cx('font-display flex-1 text-[32px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/60 group-hover:text-fg')}>
+                {s.title}
+              </span>
+              <span
+                className={cx(
+                  'grid size-10 shrink-0 place-items-center rounded-[12px] border border-line-strong transition-colors duration-300',
+                  isOpen && 'border-fg bg-fg text-bg',
+                )}
+              >
                 <Plus className={cx('size-4 transition-transform duration-500', isOpen && 'rotate-45')} />
               </span>
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease }} className="overflow-hidden">
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.45, ease }}
+                  className="overflow-hidden"
+                >
                   <p className="max-w-xl pb-8 pl-16 text-pretty text-[16px] leading-relaxed text-muted">{s.body}</p>
                 </motion.div>
               )}
@@ -152,32 +256,44 @@ function Services() {
   )
 }
 
-function Testimonials() {
+function Notes() {
   const [index, setIndex] = useState(0)
-  const t = testimonials[index]
+  const note = notes[index]
   return (
     <div className="rounded-[32px] bg-fg px-6 py-14 text-bg sm:px-14 sm:py-20">
       <div className="mx-auto max-w-3xl">
+        <p className="text-[12.5px] text-bg/40">Notes to self</p>
         <AnimatePresence mode="wait">
-          <motion.blockquote key={index} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease }}>
-            <p className="font-display text-balance text-[30px] leading-[1.1] sm:text-[44px]">“{t.quote}”</p>
+          <motion.blockquote
+            key={index}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.4, ease }}
+          >
+            <p className="font-display mt-5 text-balance text-[30px] leading-[1.1] sm:text-[44px]">“{note.quote}”</p>
             <footer className="mt-8 text-[15px] text-bg/60">
-              <span className="text-bg">{t.name}</span>, {t.role}
+              <span className="text-bg">{site.name}</span> — {note.label}
             </footer>
           </motion.blockquote>
         </AnimatePresence>
         <div className="mt-10 flex items-center gap-2">
-          {testimonials.map((_, i) => (
+          {notes.map((_, i) => (
             <button
               key={i}
               type="button"
-              aria-label={`Testimonial ${i + 1}`}
+              aria-label={`Note ${i + 1}`}
               onClick={() => setIndex(i)}
               className={cx('h-1.5 rounded-[3px] transition-all duration-500', i === index ? 'w-10 bg-bg' : 'w-4 bg-bg/30 hover:bg-bg/50')}
             />
           ))}
           <Magnetic className="ml-auto">
-            <button type="button" onClick={() => setIndex((index + 1) % testimonials.length)} className="grid size-12 place-items-center rounded-[14px] border border-bg/20 transition-colors hover:bg-bg hover:text-fg" aria-label="Next">
+            <button
+              type="button"
+              onClick={() => setIndex((index + 1) % notes.length)}
+              className="grid size-12 place-items-center rounded-[14px] border border-bg/20 transition-colors hover:bg-bg hover:text-fg"
+              aria-label="Next note"
+            >
               <ArrowUpRight className="size-4 rotate-45" />
             </button>
           </Magnetic>

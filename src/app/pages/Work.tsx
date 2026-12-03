@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router'
 
-import { bySlug, projects } from '../../data/site'
+import { bySlug, projects, site } from '../../data/site'
 import { Lines, Parallax, Reveal } from '../components/motion'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -17,14 +17,17 @@ export function Work() {
   return (
     <article className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-36">
       <Link to="/#work" className="inline-flex h-9 items-center gap-1.5 text-[14px] text-muted transition-colors hover:text-fg">
-        <ArrowLeft className="size-4" />
-        All work
+        <ArrowLeft className="size-4" /> All work
       </Link>
 
       <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <Lines as="h1" className="font-display text-[clamp(56px,10vw,150px)]" lines={[project.title]} />
         <Reveal delay={0.2} className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4">
-          {project.summary}
+          <p>{project.summary}</p>
+          <p className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] text-faint">
+            <span className="round size-1.5 rounded-full bg-accent" />
+            {project.status}
+          </p>
         </Reveal>
       </div>
 
@@ -42,30 +45,36 @@ export function Work() {
         <Reveal>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-8 text-[14px] lg:grid-cols-1">
             {[
-              ['Client', project.client],
-              ['Year', project.year],
+              ['Category', project.category],
+              ['Years', project.years],
+              ['Context', project.context],
               ['Role', project.role.join(', ')],
-              ['Delivered', project.deliverables.join(', ')],
+              ['Access', project.status],
             ].map(([label, value]) => (
               <div key={label} className="border-t border-line pt-3">
                 <dt className="text-muted">{label}</dt>
                 <dd className="mt-1 text-fg">{value}</dd>
               </div>
             ))}
-            {project.link && (
-              <div className="border-t border-line pt-3">
-                <a href={project.link} className="link-draw inline-flex items-center gap-1 font-medium">
-                  Visit the site
-                  <ArrowUpRight className="size-4" />
-                </a>
-              </div>
-            )}
           </dl>
+          <a
+            href={`mailto:${site.email}?subject=${encodeURIComponent(`Access: ${project.title}`)}`}
+            className="mt-8 inline-flex h-12 items-center gap-2 rounded-[14px] bg-fg px-6 text-[14px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
+          >
+            Request access
+            <ArrowUpRight className="size-4" />
+          </a>
         </Reveal>
         <div className="max-w-2xl">
           {project.body.map((paragraph, i) => (
             <Reveal key={i} delay={i * 0.05}>
-              <p className={`text-pretty leading-relaxed text-fg/90 ${i === 0 ? 'font-display text-[28px] leading-[1.2] sm:text-[36px]' : 'mt-6 text-[17px] text-muted'}`}>{paragraph}</p>
+              <p
+                className={`text-pretty leading-relaxed text-fg/90 ${
+                  i === 0 ? 'font-display text-[28px] leading-[1.2] sm:text-[36px]' : 'mt-6 text-[17px] text-muted'
+                }`}
+              >
+                {paragraph}
+              </p>
             </Reveal>
           ))}
         </div>
@@ -87,7 +96,9 @@ export function Work() {
       <Link to={`/work/${next.slug}`} className="group mt-32 block border-t border-line pt-10">
         <p className="text-[14px] text-muted">Next project</p>
         <div className="mt-3 flex items-end justify-between gap-6">
-          <h2 className="font-display text-[clamp(44px,8vw,120px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">{next.title}</h2>
+          <h2 className="font-display text-[clamp(44px,8vw,120px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+            {next.title}
+          </h2>
           <span className="image-frame hidden aspect-[4/3] w-[260px] shrink-0 rounded-[20px] sm:block" style={{ background: next.tint }}>
             <img src={next.cover} alt="" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </span>

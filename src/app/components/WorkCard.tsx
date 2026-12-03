@@ -33,10 +33,17 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
           y.set(e.clientY - rect.top)
         }}
       >
-        <div className={cx('relative overflow-hidden rounded-image', project.size === 'large' ? 'aspect-[16/10]' : 'aspect-[4/5] md:aspect-[4/4.6]')} style={{ background: project.tint }}>
+        <div
+          className={cx('relative overflow-hidden rounded-image', project.size === 'large' ? 'aspect-[16/10]' : 'aspect-[4/5] md:aspect-[4/4.6]')}
+          style={{ background: project.tint }}
+        >
           <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
             <Parallax src={project.cover} alt={project.title} className="size-full" strength={6} />
           </div>
+          <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-bg/85 px-3 py-1.5 text-[11.5px] font-medium text-fg backdrop-blur-sm">
+            <span className="round size-1.5 rounded-full bg-accent" />
+            {project.status}
+          </span>
           <motion.span
             aria-hidden
             style={{ x, y }}
@@ -52,7 +59,7 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
           <h3 className="font-display text-[28px] sm:text-[32px]">{project.title}</h3>
           <p className="shrink-0 text-[13.5px] text-muted">
             {project.category}
-            <span className="ml-3 tabular-nums text-faint">{project.year}</span>
+            <span className="ml-3 tabular-nums text-faint">{project.years}</span>
           </p>
         </div>
       </Link>

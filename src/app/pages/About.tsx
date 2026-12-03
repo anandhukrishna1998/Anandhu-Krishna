@@ -1,12 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { experience, site } from '../../data/site'
+import { site, stats, trajectory, whoami } from '../../data/site'
 import { Lines, Parallax, Reveal } from '../components/motion'
 
 export function About() {
   return (
     <article className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-36">
-      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['Designer, developer,', 'occasional typographer']} />
+      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['Designer first,', 'builder by impatience']} />
       <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
         <Reveal>
           <Parallax src="/images/portrait.jpg" alt={site.name} className="aspect-[3/4] rounded-image" strength={6} />
@@ -23,40 +23,55 @@ export function About() {
         </Reveal>
         <div>
           <Reveal className="text-pretty text-[19px] leading-relaxed sm:text-[22px]">
-            <p>
-              I started out drawing letters, ended up writing code, and spent the years in between learning that the two are the same job: deciding what matters and making it clear.
-            </p>
+            <p>I’m a designer first. I learned to build because I didn’t want to hand my work to someone else and hope it survived the trip.</p>
           </Reveal>
           <Reveal delay={0.1} className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-muted">
             <p>
-              I have worked in-house, led a team, and for the last five years worked independently with founders, product teams and a few hotels. The common thread is projects where design and build are not separate phases, and where somebody has to care about both.
+              Close to a decade designing products for other people. The engineering came later, out of impatience, and it stuck. Now I work front to
+              back — the interface, the system beneath it, and the small decisions nobody notices until they are wrong.
             </p>
             <p>
-              I like short feedback loops, real content, and launching things before they are perfect. I dislike decks about decks. When I am not working I am usually cycling somewhere hilly or printing something by hand.
+              I care more about how a thing feels than what it’s built with. Most of what I make isn’t public — under agreement, unfinished, or better
+              shown in person — so this site shows less than I’d like. Ask, and I’ll show you.
             </p>
           </Reveal>
 
           <Reveal delay={0.15} className="mt-16">
-            <h2 className="text-[14px] text-muted">Experience</h2>
+            <h2 className="text-[14px] text-muted">Trajectory</h2>
             <ol className="mt-4 divide-y divide-line border-y border-line">
-              {experience.map((e) => (
-                <li key={e.title} className="grid gap-1 py-5 sm:grid-cols-[160px_1fr]">
-                  <span className="text-[14px] tabular-nums text-faint">{e.period}</span>
+              {trajectory.map((entry) => (
+                <li key={entry.title} className="grid gap-1 py-5 sm:grid-cols-[160px_1fr]">
+                  <span className="text-[14px] tabular-nums text-faint">{entry.period}</span>
                   <span>
-                    <span className="block text-[16px] font-medium">{e.title}</span>
-                    <span className="block text-[14.5px] text-muted">{e.detail}</span>
+                    <span className="block text-[16px] font-medium">{entry.title}</span>
+                    <span className="block text-[14.5px] text-muted">{entry.detail}</span>
                   </span>
                 </li>
               ))}
             </ol>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-16 grid grid-cols-3 gap-6">
-            {[
-              ['10', 'years'],
-              ['64', 'projects shipped'],
-              ['3', 'awards I mention'],
-            ].map(([value, label]) => (
+          <Reveal delay={0.2} className="mt-16">
+            <h2 className="text-[14px] text-muted">whoami</h2>
+            <pre className="mt-4 overflow-x-auto rounded-card border border-line bg-surface p-6 font-mono text-[13px] leading-7 sm:text-[14px]">
+              <code>
+                <span className="text-faint">const</span> anandhu = {'{'}
+                {'\n'}
+                {whoami.map((line) => (
+                  <span key={line.key} className="block pl-4">
+                    <span className="text-muted">{line.key}</span>
+                    <span className="text-faint">: </span>
+                    <span className="text-accent">{line.value}</span>,
+                    {line.note && <span className="text-faint"> {line.note}</span>}
+                  </span>
+                ))}
+                {'}'}
+              </code>
+            </pre>
+          </Reveal>
+
+          <Reveal delay={0.25} className="mt-16 grid grid-cols-3 gap-6">
+            {stats.map(([value, label]) => (
               <div key={label}>
                 <p className="font-display text-[52px] leading-none sm:text-[72px]">{value}</p>
                 <p className="mt-2 text-[14px] text-muted">{label}</p>

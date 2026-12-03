@@ -1,147 +1,121 @@
-// Everything about you lives here. The pages read from this file.
+// Everything about Anandhu lives here. The pages read from this file.
+//
+// The copy is his, taken from anandhukrishna.com. The selected work is
+// deliberately thin: most of it is under agreement or unfinished, so each case
+// study says so and offers access by request. Images in public/images are
+// placeholders — swap them for real shots when you have them.
 
 export const site = {
-  name: 'Your Name',
-  role: 'Designer and creative developer',
-  location: 'Lisbon',
-  timezone: 'Europe/Lisbon',
-  email: 'hello@yourname.studio',
+  name: 'Anandhu Krishna',
+  role: 'Design engineer',
+  location: 'India',
+  timezone: 'Asia/Kolkata',
+  email: 'ak@anandhukrishna.com',
   available: true,
-  intro: 'I design brands, products and websites for people building something worth looking at. Ten years in, still curious.',
+  availableNote: 'Open to the right project, and to founders',
+  currently: { label: 'Currently building', title: 'Atlas', slug: 'atlas' },
+  headline: 'I design it, then I build it.',
+  intro:
+    'I’m Anandhu — a design engineer. A designer who ships. I take products from an empty file to production: the interface, the system underneath, and the code that holds it together. I also back a few early-stage teams worth backing.',
+  facts: ['~10 yrs design', 'ships production code', 'angel investor', 'based in India'],
   socials: [
-    { label: 'Instagram', href: '#' },
-    { label: 'Are.na', href: '#' },
-    { label: 'LinkedIn', href: '#' },
-    { label: 'Read.cv', href: '#' },
+    { label: 'GitHub', href: 'https://github.com/getferel' },
+    { label: 'Email', href: 'mailto:ak@anandhukrishna.com' },
   ],
-  marquee: ['Brand identity', 'Product design', 'Web design', 'Creative development', 'Art direction', 'Motion'],
+  marquee: ['Design engineering', 'Product design', 'Design systems', 'Front-end', 'AI products', 'Angel investing'],
+  investing: {
+    headline: 'I back founders.',
+    body: 'Small cheques, early, before the story is obvious. I’m not a fund and I’m in no hurry — I look for people building something I wish already existed. If that’s you, write to me.',
+  },
 }
 
 export interface Project {
   slug: string
   title: string
-  client: string
   category: string
-  year: string
+  context: string
+  years: string
   cover: string
   tint: string
   summary: string
+  status: 'In progress' | 'Restricted'
   role: string[]
-  deliverables: string[]
-  link?: string
   body: string[]
   size: 'large' | 'small'
 }
 
 export const projects: Project[] = [
   {
-    slug: 'aurora',
-    title: 'Aurora',
-    client: 'Aurora Climate',
-    category: 'Brand and website',
-    year: '2026',
-    cover: '/images/aurora.jpg',
-    tint: '#efe4d8',
-    summary: 'A brand and launch site for a climate-tech company that wanted to feel like weather, not like a dashboard.',
-    role: ['Art direction', 'Identity', 'Website'],
-    deliverables: ['Identity system', 'Motion language', 'Launch site', 'Pitch deck'],
-    link: '#',
+    slug: 'atlas',
+    title: 'Atlas',
+    category: 'AI product',
+    context: 'Founder',
+    years: 'Now',
+    cover: '/images/nocturne.jpg',
+    tint: '#ded9e8',
+    summary: 'An AI product I’m building right now. The big one.',
+    status: 'In progress',
+    role: ['Product', 'Design + build'],
     body: [
-      'Aurora captures carbon from the air and turns it into stone. The founders had spent two years in the lab and six months being told their brand should look like every other climate company: green, serious, full of graphs.',
-      'We went the other way. The identity is built around a single soft form that changes with light, rendered in a palette borrowed from the sky at dawn. It moves slowly on the site and sits still on paper, and it never needs a leaf.',
-      'The launch site took the company from a waitlist of 400 to 11,000 in a month, and the pitch deck helped close a Series A.',
+      'Atlas is what I’m building now: the product I wanted to exist and couldn’t find, so I started it. It’s the first thing in a decade of client work that is entirely mine.',
+      'It’s early, and it isn’t public yet. The interface, the system underneath, and the model plumbing sit in the same pair of hands — which is the whole point of how I work.',
+      'If you want to see it before it ships, ask. I would rather show it in person than describe it badly here.',
     ],
     size: 'large',
   },
   {
-    slug: 'meridian',
-    title: 'Meridian',
-    client: 'Meridian Bank',
-    category: 'Product design',
-    year: '2026',
+    slug: 'field',
+    title: 'Field',
+    category: 'Tools',
+    context: 'Self-initiated',
+    years: '2025 — now',
     cover: '/images/meridian.jpg',
     tint: '#dbe0f5',
-    summary: 'Redesigning a banking app around the one question people actually have: can I afford this?',
-    role: ['Product design', 'Design system', 'Prototyping'],
-    deliverables: ['iOS and Android app', 'Design system', 'Research synthesis'],
+    summary: 'A tool I built for myself that outgrew its purpose.',
+    status: 'Restricted',
+    role: ['Design + build'],
     body: [
-      'Meridian had a feature for everything and a home screen nobody understood. We spent a month talking to customers and heard the same thing in different words: they open the app to decide whether to spend money, and the app made that harder.',
-      'The new home screen answers that question first, in one number, then explains it. Everything else moved behind it. We rebuilt the design system in the process so the team could ship the rest without us.',
-      'App store rating went from 3.1 to 4.7 over the following two releases.',
+      'Field started as a private thing: one screen, one job, no settings to speak of. I built it because I wanted it, which is the only reliable way I know to make a tool that isn’t annoying.',
+      'It outgrew the purpose I built it for, which is the nicest thing a side project can do to you. It is still mine, and still unfinished.',
+      'Access by request.',
     ],
     size: 'small',
   },
   {
-    slug: 'fold',
-    title: 'Fold',
-    client: 'Self-initiated',
-    category: 'Typeface',
-    year: '2025',
-    cover: '/images/fold.jpg',
-    tint: '#e8e2d6',
-    summary: 'A high-contrast serif drawn for editorial headlines, with a specimen printed by hand.',
-    role: ['Type design', 'Print'],
-    deliverables: ['Variable font, two axes', 'Letterpress specimen', 'Microsite'],
-    link: '#',
-    body: [
-      'Fold started as a sketch of an S that would not sit still. Two years later it is a two-axis variable family with a display cut that leans into its own awkwardness.',
-      'The specimen was printed on a Vandercook in an afternoon with a friend who knows what he is doing. The impression you can feel on the paper is the whole point.',
-    ],
-    size: 'small',
-  },
-  {
-    slug: 'halcyon',
-    title: 'Halcyon',
-    client: 'Halcyon Hotels',
-    category: 'Website',
-    year: '2025',
-    cover: '/images/halcyon.jpg',
-    tint: '#ebe3d6',
-    summary: 'A booking site for a small group of hotels that feels like checking in, not checking out.',
-    role: ['Design', 'Development'],
-    deliverables: ['Website', 'Booking flow', 'CMS'],
-    link: '#',
-    body: [
-      'Halcyon runs four hotels in buildings that are each a hundred years old. Their old site was a template with a booking widget bolted on, and it looked like every other hotel.',
-      'We built something slower. Big photography, long scrolling pages that tell you about the neighbourhood before they tell you about the rooms, and a booking flow with three steps instead of nine.',
-      'Direct bookings rose 38% in the first quarter, which is the number the owners cared about.',
-    ],
-    size: 'large',
-  },
-  {
-    slug: 'nocturne',
-    title: 'Nocturne',
-    client: 'Vela Records',
-    category: 'Art direction',
-    year: '2024',
-    cover: '/images/nocturne.jpg',
-    tint: '#d8d4e4',
-    summary: 'A visual identity for a debut album that had to work as a vinyl sleeve, a stage and a four-second loop.',
-    role: ['Art direction', 'Motion'],
-    deliverables: ['Album artwork', 'Live visuals', 'Social system'],
-    body: [
-      'The record is dark, slow and strangely warm. The visuals are liquid captured at macro scale, lit so the colour only appears where it catches the light.',
-      'The same footage runs behind the band on stage and loops in nine-by-sixteen on the socials. One idea, every surface.',
-    ],
-    size: 'small',
-  },
-  {
-    slug: 'kite',
-    title: 'Kite',
-    client: 'Kite Outdoors',
-    category: 'E-commerce',
-    year: '2024',
+    slug: 'client-work',
+    title: 'Client work',
+    category: 'Product systems',
+    context: 'Clients',
+    years: '2017 — now',
     cover: '/images/kite.jpg',
     tint: '#d9e6dc',
-    summary: 'A storefront for an outdoor brand that sells fewer, better things, and wanted the site to say so.',
-    role: ['Design', 'Development'],
-    deliverables: ['Storefront', 'Campaign system', 'Email templates'],
-    link: '#',
+    summary: 'Product and design work, 2017 to now. Most of it under agreement.',
+    status: 'Restricted',
+    role: ['Product', 'Design systems'],
     body: [
-      'Kite makes eleven products. Most outdoor sites are built for eleven thousand. We designed a store that treats each product like a chapter, with campaign photography shot on seamless colour so the range reads as one family.',
-      'Conversion rate doubled against the previous site, with roughly half the pages.',
+      'Close to a decade of product work for other people: interfaces, design systems, and the front-end that ships them. It is one entry here instead of twenty because most of it is under agreement.',
+      'The pattern is the same every time. Somebody has to care about the last pixel and the first impression at once, and it is rarely the same person on the org chart — so it became my job.',
+      'Access by request. If we have worked together, you already know what it looks like.',
     ],
     size: 'small',
+  },
+  {
+    slug: 'experiments',
+    title: 'Experiments',
+    category: 'Open source',
+    context: 'Side projects',
+    years: 'Ongoing',
+    cover: '/images/aurora.jpg',
+    tint: '#efe4d8',
+    summary: 'Side projects and small things I build to think.',
+    status: 'Restricted',
+    role: ['Play', 'Open source'],
+    body: [
+      'Small things, built fast, mostly to answer a question I could not answer by reading. Sometimes they turn into tools. Usually they turn into a paragraph I use later.',
+      'A few are open source. The rest are half-finished, which is the honest state of most experiments.',
+      'Ask for a walkthrough and I will show you the interesting ones.',
+    ],
+    size: 'large',
   },
 ]
 
@@ -149,43 +123,79 @@ export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)
 
 export const services = [
   {
-    title: 'Brand identity',
-    body: 'Naming, identity systems, guidelines and the motion that makes them feel alive. Built to be used by your team, not just admired by mine.',
+    title: 'Design engineering',
+    body: 'The interface and the code that ships it, in one pair of hands. Nothing is lost in the handover between the file and production, because there is no handover.',
   },
   {
     title: 'Product design',
-    body: 'Research, flows, interface and design systems for apps and software. I work inside the product team, in your tools, at your pace.',
+    body: 'From an empty file to launch: research, flows, interface, and the small decisions nobody notices until they are wrong.',
   },
   {
-    title: 'Websites',
-    body: 'Marketing sites, storefronts and editorial platforms, designed and built. Fast, accessible, and easy to keep updated without me.',
+    title: 'Design systems',
+    body: 'The system underneath the screens — tokens, components and the rules that keep a product coherent after I have gone.',
   },
   {
-    title: 'Creative development',
-    body: 'The interactive and generative layer: WebGL, motion, shaders and the small details that make a site feel considered.',
+    title: 'AI products',
+    body: 'What I am building now: interfaces for models and agents, the tools around them, and the parts that have to feel obvious.',
   },
 ]
 
-export const testimonials = [
+// Notes to self: the three lines that hold the work together. These rotate in
+// the dark panel on the home page, in his own voice rather than as quotes.
+export const notes = [
+  { label: 'on taste', quote: 'I care more about how a thing feels than what it’s built with.' },
   {
-    quote: 'The rare designer who can hold the whole thing in their head: the brand, the product, the code. We shipped in half the time and it looks twice as good.',
-    name: 'Lena Fischer',
-    role: 'Founder, Aurora Climate',
+    label: 'on the work',
+    quote: 'I’m a designer first. I learned to build because I didn’t want to hand my work to someone else and hope it survived the trip.',
   },
   {
-    quote: 'Every review ended with us removing something. I have never worked with anyone so good at taking things away.',
-    name: 'Charlotte Ng',
-    role: 'Head of Digital, Meridian Bank',
-  },
-  {
-    quote: 'Our site finally feels like our hotels. Guests mention it at check-in.',
-    name: 'Jonas Weber',
-    role: 'Owner, Halcyon Hotels',
+    label: 'on investing',
+    quote: 'I’m not a fund and I’m in no hurry. I look for people building something I wish already existed.',
   },
 ]
 
-export const experience = [
-  { period: '2021 to now', title: 'Independent', detail: 'Brand, product and web for startups and studios' },
-  { period: '2018 to 2021', title: 'Design lead, Fathom', detail: 'Led a team of six across analytics products' },
-  { period: '2015 to 2018', title: 'Designer, Halcyon Studio', detail: 'Identity and editorial work for cultural clients' },
+// The notebook links to the live notes until they are rebuilt inside this site.
+export const writing = [
+  {
+    index: '03',
+    title: 'When systems beat snapshots',
+    blurb: 'Why the repeatable outlasts the clever one-off.',
+    meta: 'Mar 2026 · 4 min',
+    href: 'https://anandhukrishna.com/notes/when-systems-beat-snapshots.html',
+  },
+  {
+    index: '02',
+    title: 'Small experiments, clear answers',
+    blurb: 'Learning fast without burning the runway.',
+    meta: 'Mar 2026 · 4 min',
+    href: 'https://anandhukrishna.com/notes/small-experiments.html',
+  },
+  {
+    index: '01',
+    title: 'A short playbook for sprints that deliver',
+    blurb: 'The checklist I actually use.',
+    meta: 'Mar 2026 · 5 min',
+    href: 'https://anandhukrishna.com/notes/design-sprints-playbook.html',
+  },
+]
+
+export const trajectory = [
+  { period: 'Now', title: 'Founder, Atlas', detail: 'An AI product in the making. The big one' },
+  { period: '2017 to now', title: 'Client work', detail: 'Product and design work, most of it under agreement' },
+  { period: 'Ongoing', title: 'Angel investing', detail: 'Small cheques, early, before the story is obvious' },
+]
+
+export const stats = [
+  ['~10', 'years designing'],
+  ['2017', 'client work since'],
+  ['2', 'products of my own'],
+]
+
+export const whoami = [
+  { key: 'role', value: "'design engineer'" },
+  { key: 'builds', value: "['interfaces', 'systems', 'products']" },
+  { key: 'invests', value: 'true', note: '// early, small cheques' },
+  { key: 'based', value: "'India'" },
+  { key: 'status', value: "'shipping Atlas'" },
+  { key: 'reach', value: "'ak@anandhukrishna.com'" },
 ]
