@@ -2,8 +2,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 
 import { site } from '../../data/site'
+import { useLocalTime } from '../lib/useLocalTime'
 import { Lines, Magnetic, Reveal } from './motion'
-import { useLocalTime } from './Nav'
 
 export function Footer() {
   const time = useLocalTime()

@@ -1,10 +1,11 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
+import { ease } from './lib/ease'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
 import { Work } from './pages/Work'
@@ -16,9 +17,8 @@ function ScrollManager() {
       window.scrollTo({ top: 0 })
       return
     }
-    // The incoming page mounts after the exit transition, so on a cross-page
-    // link the target is not in the document yet. Keep looking for it briefly
-    // instead of giving up and staying at the top.
+    // A cross-page link mounts the new page in the same commit, but keep
+    // looking briefly so a slow first paint cannot swallow the jump.
     let cancelled = false
     let attempts = 0
     let timer = 0
@@ -42,23 +42,23 @@ function ScrollManager() {
 
 function Pages() {
   const location = useLocation()
+  // The previous page is replaced immediately and the new one fades in. There
+  // is no exit animation to wait for, so a throttled or hidden tab can never be
+  // left on a blank screen.
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.main
-        key={location.pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Routes location={location}>
-          <Route index element={<Home />} />
-          <Route path="work/:slug" element={<Work />} />
-          <Route path="about" element={<About />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </motion.main>
-    </AnimatePresence>
+    <motion.main
+      key={location.pathname}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease }}
+    >
+      <Routes location={location}>
+        <Route index element={<Home />} />
+        <Route path="work/:slug" element={<Work />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </motion.main>
   )
 }
 

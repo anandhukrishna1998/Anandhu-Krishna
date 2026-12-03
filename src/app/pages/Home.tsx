@@ -7,8 +7,7 @@ import { capabilities, education, experience, now, projects, site, writing } fro
 import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
 import { cx } from '../lib/cx'
-
-const ease = [0.22, 1, 0.36, 1] as const
+import { ease } from '../lib/ease'
 
 export function Home() {
   return (
@@ -18,14 +17,14 @@ export function Home() {
         <HeroField />
         <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1, ease }} className="mb-7">
-            <a
-              href={site.currently.href}
+            <Link
+              to={site.currently.href}
               className="link-draw inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-fg"
             >
               <span className="round size-1.5 rounded-full bg-accent" />
               {site.currently.label} — {site.currently.title}
               <ArrowUpRight className="size-3.5" />
-            </a>
+            </Link>
           </motion.div>
           <h1 className="font-display text-[clamp(64px,13.5vw,210px)]">
             {site.name.split(' ').map((word, i) => (
@@ -90,7 +89,7 @@ export function Home() {
         <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Selected work.']} />
         <div className="mt-6 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
           <Reveal className="max-w-xl text-pretty text-[15px] leading-relaxed text-muted">
-            <p>Four projects from enterprise AI, research and big data. The code is the case study — repositories where they can be shared.</p>
+            <p>Four projects from enterprise AI, research and big data — with repositories where they’re public.</p>
           </Reveal>
           <Reveal delay={0.1} className="shrink-0 text-[13px] tabular-nums text-faint">
             {projects.length} projects, 2021 to now
@@ -116,15 +115,21 @@ export function Home() {
         </div>
         <ol className="mt-12 border-t border-line">
           {experience.map((role) => (
-            <li key={`${role.company}-${role.period}`} className="grid gap-2 border-b border-line py-7 sm:grid-cols-[170px_1fr_320px] sm:gap-8">
+            <li
+              key={`${role.company}-${role.period}`}
+              className="grid gap-1 border-b border-line py-7 sm:grid-cols-[140px_1fr] sm:gap-x-8 lg:grid-cols-[170px_1fr_320px]"
+            >
               <span className="text-[13px] tabular-nums text-faint">{role.period}</span>
-              <span>
+              <div className="min-w-0">
                 <span className="font-display block text-[26px] sm:text-[32px]">{role.title}</span>
                 <span className="mt-1 block text-[14.5px] text-muted">
                   {role.company} · {role.location}
                 </span>
+                <span className="mt-2 block max-w-md text-[14px] leading-relaxed text-muted lg:hidden">{role.focus}</span>
+              </div>
+              <span className="hidden max-w-md self-start text-[14px] leading-relaxed text-muted lg:block lg:justify-self-end lg:text-right">
+                {role.focus}
               </span>
-              <span className="max-w-md text-[14px] leading-relaxed text-muted sm:text-right">{role.focus}</span>
             </li>
           ))}
         </ol>
@@ -168,8 +173,8 @@ export function Home() {
       {/* Capabilities */}
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
-          <div>
-            <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['Capabilities.']} />
+          <div className="min-w-0">
+            <Lines as="h2" className="font-display text-[34px] sm:text-[56px]" lines={['Capabilities.']} />
             <Reveal delay={0.1} className="mt-4 max-w-xs text-[15px] text-muted">
               The stack I actually work in, from serving to graphs.
             </Reveal>
@@ -267,9 +272,14 @@ function Capabilities() {
         const isOpen = open === i
         return (
           <li key={group.title} className="border-b border-line">
-            <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="group flex w-full items-center gap-6 py-7 text-left">
-              <span className="w-10 shrink-0 text-[14px] tabular-nums text-faint">0{i + 1}</span>
-              <span className={cx('font-display flex-1 text-[32px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/60 group-hover:text-fg')}>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpen(isOpen ? -1 : i)}
+              className="group flex w-full items-center gap-4 py-7 text-left sm:gap-6"
+            >
+              <span className="w-8 shrink-0 text-[14px] tabular-nums text-faint sm:w-10">0{i + 1}</span>
+              <span className={cx('font-display min-w-0 flex-1 text-[28px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/60 group-hover:text-fg')}>
                 {group.title}
               </span>
               <span
@@ -290,7 +300,7 @@ function Capabilities() {
                   transition={{ duration: 0.45, ease }}
                   className="overflow-hidden"
                 >
-                  <ul className="flex max-w-2xl flex-wrap gap-2 pb-8 pl-16">
+                  <ul className="flex max-w-2xl flex-wrap gap-2 pb-8 pl-4 sm:pl-16">
                     {group.items.map((item) => (
                       <li key={item} className="rounded-[10px] border border-line px-3 py-1.5 text-[13px] text-muted">
                         {item}

@@ -4,8 +4,7 @@ import { Link, Navigate, useParams } from 'react-router'
 
 import { bySlug, projects, site } from '../../data/site'
 import { Lines, Parallax, Reveal } from '../components/motion'
-
-const ease = [0.22, 1, 0.36, 1] as const
+import { ease } from '../lib/ease'
 
 export function Work() {
   const { slug } = useParams()
@@ -63,7 +62,7 @@ export function Work() {
               <ArrowUpRight className="size-4" />
             </a>
           ) : (
-            <p className="mt-8 max-w-xs text-[13.5px] leading-relaxed text-faint">Code is internal — happy to walk through it.</p>
+            <p className="mt-8 max-w-xs text-[13.5px] leading-relaxed text-faint">Source not public — happy to walk through it.</p>
           )}
         </Reveal>
         <div className="max-w-2xl">

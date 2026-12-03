@@ -2,8 +2,7 @@ import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform }
 import { useRef, type ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
-
-const ease = [0.22, 1, 0.36, 1] as const
+import { ease } from '../lib/ease'
 
 /**
  * Lines of text that rise out of a mask, one after another. The wrapper is

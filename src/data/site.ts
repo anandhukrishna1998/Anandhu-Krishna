@@ -27,7 +27,6 @@ export const site = {
     { label: 'GitHub', href: 'https://github.com/anandhukrishna1998' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anandhu-krishna-84ba28b6/' },
     { label: 'Medium', href: 'https://medium.com/@anandhukrishna091' },
-    { label: 'X', href: 'https://twitter.com/Anandhu96941332' },
     { label: 'Email', href: 'mailto:anandhukrishna091@gmail.com' },
   ],
   marquee: ['LLMs & agentic AI', 'vLLM · llama.cpp', 'Agentic RAG', 'Knowledge graphs', 'MLOps', 'GCP Vertex AI'],
@@ -64,7 +63,6 @@ export const projects: Project[] = [
       'It began with a benchmark of 25+ document-parsing architectures. Multimodal GPT-4o won, scored with custom NID and TEDS metrics, and obligations and entities are modelled in Kuzu and Neo4j for fast multi-hop queries.',
       'Langfuse traces every LLM call — tokens, cost, latency — inside Dockerised CI/CD, and Clean Architecture keeps the parsers swappable.',
     ],
-    link: 'https://github.com/anandhukrishna1998/insurance_contracts_llm',
     size: 'large',
   },
   {
@@ -98,7 +96,6 @@ export const projects: Project[] = [
       'An experimental study of what moves zero-shot generalisation: prompt heuristics, parameter-efficient fine-tuning and attention representations.',
       'Evaluated across domain-specific NLP benchmarks with PyTorch, Transformers and Hugging Face.',
     ],
-    link: 'https://github.com/xenablgn/DSA7-AL-Final',
     size: 'small',
   },
   {
