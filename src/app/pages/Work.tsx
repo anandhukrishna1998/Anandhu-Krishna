@@ -21,7 +21,7 @@ export function Work() {
       </Link>
 
       <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <Lines as="h1" className="font-display text-[clamp(56px,10vw,150px)]" lines={[project.title]} />
+        <Lines as="h1" className="font-display text-[clamp(42px,9vw,140px)]" lines={[project.title]} />
         <Reveal delay={0.2} className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4">
           <p>{project.summary}</p>
           <p className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] text-faint">
@@ -49,7 +49,6 @@ export function Work() {
               ['Years', project.years],
               ['Context', project.context],
               ['Role', project.role.join(', ')],
-              ['Access', project.status],
             ].map(([label, value]) => (
               <div key={label} className="border-t border-line pt-3">
                 <dt className="text-muted">{label}</dt>
@@ -66,17 +65,12 @@ export function Work() {
           </a>
         </Reveal>
         <div className="max-w-2xl">
-          {project.body.map((paragraph, i) => (
-            <Reveal key={i} delay={i * 0.05}>
-              <p
-                className={`text-pretty leading-relaxed text-fg/90 ${
-                  i === 0 ? 'font-display text-[28px] leading-[1.2] sm:text-[36px]' : 'mt-6 text-[17px] text-muted'
-                }`}
-              >
-                {paragraph}
-              </p>
-            </Reveal>
-          ))}
+          <Reveal>
+            <p className="font-display text-pretty text-[26px] leading-[1.2] sm:text-[34px]">{site.accessNote}</p>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <p className="mt-6 text-pretty text-[17px] leading-relaxed text-muted">{site.accessDetail}</p>
+          </Reveal>
         </div>
       </div>
 

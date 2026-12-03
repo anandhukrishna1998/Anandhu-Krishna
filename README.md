@@ -17,19 +17,25 @@ bun test
 
 ## Make it yours
 
-- `src/data/site.ts` is the whole site: name, role, location, the hero line,
-  selected work, services, notes, the notebook, trajectory and socials. The copy
-  comes from anandhukrishna.com. The selected work is deliberately thin — most
-  of it is under agreement — so each entry explains that and offers access by
-  request. Images live in `public/images`; each project has one cover and the
-  case-study page crops it for detail shots until there are more.
+- `src/data/site.ts` is the whole site: name, location, the hero line, selected
+  work, services, notes, the notebook, trajectory and socials. The identity, the
+  hero copy, the work one-liners, the notebook entries and the investing
+  paragraph come from anandhukrishna.com. The service blurbs and the access note
+  were written for this build, so read them once before publishing.
+- The selected work is thin on purpose. Most of it is under agreement, so each
+  entry carries its public one-liner and the site offers access by request
+  rather than inventing a case study. Images live in `public/images`; each
+  project has one cover and the case-study page crops it for detail shots.
+- His live site leaves X and LinkedIn as empty `#` links, so only GitHub and the
+  email address are linked here. Add the rest in `site.socials` when you have
+  them.
+- The notebook links to the live notes on anandhukrishna.com until those are
+  rebuilt inside this site.
 - `src/app/pages/*` are the three pages; `src/app/components/motion.tsx` holds
   the reusable animation pieces (masked line reveals, parallax, magnetic buttons).
 - `src/styles.css` holds the tokens: a paper canvas, ink text, one electric
   accent, Bricolage Grotesque for display type. Everything rounded is a squircle
   via `corner-shape`; true circles use `.round`.
-- The notebook links to the live notes on anandhukrishna.com until they are
-  rebuilt inside this site.
 
 ## Contact form
 

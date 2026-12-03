@@ -1,33 +1,31 @@
 import { expect, test } from 'bun:test'
 import app from '../src/worker/index'
 
-const routes = ['/api/contact']
-const url = (route: string) => `https://example.test${route}`
+const contact = 'https://example.test/api/contact'
 const post = (body: string) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body })
 const env = { ASSETS: {} as Fetcher }
 const valid = JSON.stringify({ name: 'Anandhu', email: 'you@example.com', message: 'Hello from the form' })
 
 test('malformed public form input is rejected with JSON rather than a server error', async () => {
-  for (const route of routes) {
-    for (const body of ['null', '[]', '{}', '{', '{"email": {}}']) {
-      const response = await app.request(url(route), post(body))
-      expect(response.status).toBeGreaterThanOrEqual(400)
-      expect(response.status).toBeLessThan(500)
-      expect((await response.json()).error).toBeString()
-    }
+  for (const body of ['null', '[]', '{}', '{', '{"email": {}}']) {
+    const response = await app.request(contact, post(body))
+    expect(response.status).toBeGreaterThanOrEqual(400)
+    expect(response.status).toBeLessThan(500)
+    expect((await response.json()).error).toBeString()
   }
 })
 
 test('oversized requests and unknown API routes never fall through to HTML', async () => {
-  const oversized = await app.request(url(routes[0]), { method: 'POST', body: 'x'.repeat(20_000) })
+  const oversized = await app.request(contact, { method: 'POST', body: 'x'.repeat(20_000) })
   expect(oversized.status).toBe(413)
+
   const missing = await app.request('https://example.test/api/missing')
   expect(missing.status).toBe(404)
   expect((await missing.json()).error).toBeString()
 })
 
 test('without an email key the form says it is not connected instead of pretending', async () => {
-  const response = await app.request(url(routes[0]), post(valid), env)
+  const response = await app.request(contact, post(valid), env)
   expect(response.status).toBe(503)
   expect((await response.json()).error).toContain('ak@anandhukrishna.com')
 })
@@ -41,7 +39,7 @@ test('a configured form forwards the message to the inbox through the email API'
   }) as typeof fetch
 
   try {
-    const response = await app.request(url(routes[0]), post(valid), { ...env, RESEND_API_KEY: 'test-key' })
+    const response = await app.request(contact, post(valid), { ...env, RESEND_API_KEY: 'test-key' })
     expect(response.status).toBe(200)
     expect(await response.json()).toEqual({ ok: true })
 
@@ -61,7 +59,7 @@ test('a failing email API is reported as a failure, not a success', async () => 
   globalThis.fetch = (async () => new Response('nope', { status: 500 })) as typeof fetch
 
   try {
-    const response = await app.request(url(routes[0]), post(valid), { ...env, RESEND_API_KEY: 'test-key' })
+    const response = await app.request(contact, post(valid), { ...env, RESEND_API_KEY: 'test-key' })
     expect(response.status).toBe(502)
     expect((await response.json()).error).toBeString()
   } finally {

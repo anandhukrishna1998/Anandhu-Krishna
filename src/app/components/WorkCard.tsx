@@ -55,9 +55,9 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
             View project
           </motion.span>
         </div>
-        <div className="mt-4 flex items-baseline justify-between gap-4">
+        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="font-display text-[28px] sm:text-[32px]">{project.title}</h3>
-          <p className="shrink-0 text-[13.5px] text-muted">
+          <p className="text-[13.5px] text-muted">
             {project.category}
             <span className="ml-3 tabular-nums text-faint">{project.years}</span>
           </p>

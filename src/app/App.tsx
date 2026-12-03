@@ -12,14 +12,30 @@ import { Work } from './pages/Work'
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
+    if (!hash) {
+      window.scrollTo({ top: 0 })
+      return
+    }
+    // The incoming page mounts after the exit transition, so on a cross-page
+    // link the target is not in the document yet. Keep looking for it briefly
+    // instead of giving up and staying at the top.
+    let cancelled = false
+    let attempts = 0
+    let timer = 0
+    const look = () => {
+      if (cancelled) return
       const target = document.querySelector(hash)
       if (target) {
-        window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 50)
+        target.scrollIntoView({ behavior: 'smooth' })
         return
       }
+      if (attempts++ < 20) timer = window.setTimeout(look, 50)
     }
-    window.scrollTo({ top: 0 })
+    look()
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
   }, [pathname, hash])
   return null
 }

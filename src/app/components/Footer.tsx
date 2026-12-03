@@ -52,7 +52,7 @@ export function Footer() {
                   <ArrowUpRight className="size-4" />
                 </a>
               </Magnetic>
-              <p className="text-[14px] text-muted">{site.available ? site.availableNote : 'Fully booked at the moment'}</p>
+              <p className="text-[14px] text-muted">Currently building {site.currently.title}</p>
             </Reveal>
           </div>
 
@@ -95,7 +95,7 @@ export function Footer() {
                 >
                   {state === 'sending' ? 'Sending…' : 'Send'}
                 </button>
-                <p className="text-[13px] text-faint">Straight to my inbox. No list, no tracking.</p>
+                <p className="text-[13px] text-faint">No list, no tracking.</p>
                 {state === 'error' && <p className="text-[13px] text-accent">{error}</p>}
               </form>
             )}

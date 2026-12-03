@@ -79,7 +79,7 @@ export function Home() {
         <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Selected work.']} />
         <div className="mt-6 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
           <Reveal className="max-w-xl text-pretty text-[15px] leading-relaxed text-muted">
-            <p>Most of it isn’t public — under agreement, unfinished, or better shown in person. Access by request.</p>
+            <p>{site.accessNote} Access by request.</p>
           </Reveal>
           <Reveal delay={0.1} className="shrink-0 text-[13px] tabular-nums text-faint">
             {projects.length} entries, 2017 to now
@@ -127,7 +127,7 @@ export function Home() {
           <div>
             <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['What I do.']} />
             <Reveal delay={0.1} className="mt-4 max-w-xs text-[15px] text-muted">
-              Front to back, in one pair of hands. Most projects are two of these.
+              Front to back, in one pair of hands.
             </Reveal>
           </div>
           <Services />
