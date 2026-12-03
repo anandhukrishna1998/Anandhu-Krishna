@@ -28,8 +28,9 @@ bun test
   accent, Bricolage Grotesque for display type. Everything rounded is a squircle
   via `corner-shape`; true circles use `.round`.
 - Images in `public/images`: his portrait and the four chosen art-directed
-  covers (risograph paperwork, blueprint, plotter study, cut-paper data). Each
-  project has one cover and the case-study page crops it for detail shots.
+  covers (risograph paperwork, blueprint, plotter study, cut-paper data), plus
+  two 4:3 detail images per project. Each project has a 16:9 cover for the card
+  and hero, and two details for the case-study page.
 - The CV button points at `/Anandhu_Krishna_CV.pdf`, the PDF copied from his
   portfolio project.
 

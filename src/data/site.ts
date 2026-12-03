@@ -5,8 +5,9 @@
 // cover art, the skill groups, the links and the CV PDF. Nothing here is
 // invented; when a fact changes, change it here and every page follows.
 //
-// Images in public/images: his portrait, plus the four chosen paper-media
-// covers (risograph paperwork, blueprint, plotter study, cut-paper data).
+// Images in public/images: his portrait, the four chosen paper-media covers
+// (risograph paperwork, blueprint, plotter study, cut-paper data) and two 4:3
+// detail shots per project for the case-study pages.
 
 export const site = {
   name: 'Anandhu Krishna',
@@ -39,6 +40,7 @@ export interface Project {
   context: string
   years: string
   cover: string
+  details: [string, string]
   tint: string
   summary: string
   stack: string[]
@@ -59,6 +61,7 @@ export const projects: Project[] = [
     context: 'AXA Group Operations',
     years: '2025',
     cover: '/images/project_contracts_graph.jpg',
+    details: ['/images/project_contracts_detail_1.jpg', '/images/project_contracts_detail_2.jpg'],
     tint: '#e9e2d4',
     summary: 'Turning insurance contracts into computable knowledge graphs with multimodal LLMs.',
     stack: ['GPT-4o', 'Neo4j', 'Kuzu Graph', 'Clean Architecture', 'Langfuse', 'Docker'],
@@ -76,6 +79,7 @@ export const projects: Project[] = [
     context: 'Hubicus (Ipsos BVA)',
     years: '2025 — 2026',
     cover: '/images/project_rag_mcp.jpg',
+    details: ['/images/project_rag_mcp_detail_1.jpg', '/images/project_rag_mcp_detail_2.jpg'],
     tint: '#101b3a',
     summary: 'An MCP server and retrieval agent that answer questions from enterprise knowledge.',
     stack: ['MCP Protocol', 'RAG', 'FastAPI', 'Vector DB', 'EU AI Act', 'Guardrails'],
@@ -93,6 +97,7 @@ export const projects: Project[] = [
     context: 'Research',
     years: '2025',
     cover: '/images/project_zeroshot_nlp.jpg',
+    details: ['/images/project_zeroshot_nlp_detail_1.jpg', '/images/project_zeroshot_nlp_detail_2.jpg'],
     tint: '#eee8da',
     summary: 'What actually moves zero-shot generalization in large language models.',
     stack: ['Transformers', 'PyTorch', 'Zero-Shot', 'Hugging Face', 'Fine-Tuning'],
@@ -109,6 +114,7 @@ export const projects: Project[] = [
     context: '6D Technologies',
     years: '2021 — 2023',
     cover: '/images/project_telecom_ai.jpg',
+    details: ['/images/project_telecom_ai_detail_1.jpg', '/images/project_telecom_ai_detail_2.jpg'],
     tint: '#efe7d9',
     summary: 'Predictive churn and upsell for millions of telecom subscribers.',
     stack: ['XGBoost', 'Matrix Factorization', 'FP-Growth', 'Time Series', 'Big Data'],

@@ -90,12 +90,12 @@ export function Work() {
       <div className="mt-16 grid gap-6 md:grid-cols-2">
         <Reveal>
           <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
-            <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(1.6)', transformOrigin: '30% 40%' }} />
+            <img src={project.details[0]} alt="" className="size-full object-cover" />
           </div>
         </Reveal>
         <Reveal delay={0.1}>
           <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
-            <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(1.9)', transformOrigin: '70% 65%' }} />
+            <img src={project.details[1]} alt="" className="size-full object-cover" />
           </div>
         </Reveal>
       </div>
