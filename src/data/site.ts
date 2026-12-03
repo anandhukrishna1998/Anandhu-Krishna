@@ -1,11 +1,12 @@
 // Everything about Anandhu lives here. The pages read from this file.
 //
 // The content comes from his own portfolio project, Anandhu-Krishna: the hero
-// copy, every role and its highlights, the four projects with their real
-// screenshots, the skill groups, the links and the CV PDF. Nothing here is
+// copy, every role and its highlights, the four projects with their chosen
+// cover art, the skill groups, the links and the CV PDF. Nothing here is
 // invented; when a fact changes, change it here and every page follows.
 //
-// Images in public/images are his: the project screenshots and the portrait.
+// Images in public/images: his portrait, plus the four chosen paper-media
+// covers (risograph paperwork, blueprint, plotter study, cut-paper data).
 
 export const site = {
   name: 'Anandhu Krishna',
@@ -58,7 +59,7 @@ export const projects: Project[] = [
     context: 'AXA Group Operations',
     years: '2025',
     cover: '/images/project_contracts_graph.jpg',
-    tint: '#ebe3d6',
+    tint: '#e9e2d4',
     summary: 'Turning insurance contracts into computable knowledge graphs with multimodal LLMs.',
     stack: ['GPT-4o', 'Neo4j', 'Kuzu Graph', 'Clean Architecture', 'Langfuse', 'Docker'],
     body: [
@@ -75,7 +76,7 @@ export const projects: Project[] = [
     context: 'Hubicus (Ipsos BVA)',
     years: '2025 — 2026',
     cover: '/images/project_rag_mcp.jpg',
-    tint: '#dbe0f5',
+    tint: '#101b3a',
     summary: 'An MCP server and retrieval agent that answer questions from enterprise knowledge.',
     stack: ['MCP Protocol', 'RAG', 'FastAPI', 'Vector DB', 'EU AI Act', 'Guardrails'],
     body: [
@@ -92,7 +93,7 @@ export const projects: Project[] = [
     context: 'Research',
     years: '2025',
     cover: '/images/project_zeroshot_nlp.jpg',
-    tint: '#d8d4e4',
+    tint: '#eee8da',
     summary: 'What actually moves zero-shot generalization in large language models.',
     stack: ['Transformers', 'PyTorch', 'Zero-Shot', 'Hugging Face', 'Fine-Tuning'],
     body: [
@@ -108,7 +109,7 @@ export const projects: Project[] = [
     context: '6D Technologies',
     years: '2021 — 2023',
     cover: '/images/project_telecom_ai.jpg',
-    tint: '#efe4d8',
+    tint: '#efe7d9',
     summary: 'Predictive churn and upsell for millions of telecom subscribers.',
     stack: ['XGBoost', 'Matrix Factorization', 'FP-Growth', 'Time Series', 'Big Data'],
     body: [

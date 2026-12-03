@@ -27,9 +27,9 @@ bun test
 - `src/styles.css` holds the tokens: a paper canvas, ink text, one electric
   accent, Bricolage Grotesque for display type. Everything rounded is a squircle
   via `corner-shape`; true circles use `.round`.
-- Images in `public/images` are his: the portrait and the four project
-  screenshots. Each project has one cover and the case-study page crops it for
-  detail shots.
+- Images in `public/images`: his portrait and the four chosen art-directed
+  covers (risograph paperwork, blueprint, plotter study, cut-paper data). Each
+  project has one cover and the case-study page crops it for detail shots.
 - The CV button points at `/Anandhu_Krishna_CV.pdf`, the PDF copied from his
   portfolio project.
 
