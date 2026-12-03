@@ -40,7 +40,7 @@ export interface Project {
   context: string
   years: string
   cover: string
-  details: [string, string]
+  details: string[]
   tint: string
   summary: string
   stack: string[]

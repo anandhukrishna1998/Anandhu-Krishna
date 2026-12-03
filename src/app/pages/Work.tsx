@@ -88,16 +88,13 @@ export function Work() {
       </div>
 
       <div className="mt-16 grid gap-6 md:grid-cols-2">
-        <Reveal>
-          <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
-            <img src={project.details[0]} alt="" className="size-full object-cover" />
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
-            <img src={project.details[1]} alt="" className="size-full object-cover" />
-          </div>
-        </Reveal>
+        {project.details.map((detail, i) => (
+          <Reveal key={detail} delay={i * 0.1}>
+            <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
+              <img src={detail} alt="" className="size-full object-cover" />
+            </div>
+          </Reveal>
+        ))}
       </div>
 
       <Link to={`/work/${next.slug}`} className="group mt-32 block border-t border-line pt-10">
