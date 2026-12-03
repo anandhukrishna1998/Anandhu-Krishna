@@ -249,11 +249,15 @@ export const writing = [
   },
 ]
 
+// The current role is read from the top of the timeline, so there is one place
+// to change it.
+const current = experience[0]
+
 export const now = {
   label: 'Now',
   pill: 'Currently',
   href: '/#experience',
-  role: 'AI Engineer at Hubicus (Ipsos BVA)',
+  role: `${current.title} at ${current.company}`,
   body: 'Sovereign inference engines with vLLM and llama.cpp, open-weight models on Vertex AI, and enterprise LLM runtimes with zero data leakage and EU AI Act compliance.',
 }
 

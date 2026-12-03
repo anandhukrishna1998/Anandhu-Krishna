@@ -59,7 +59,7 @@ export function Footer() {
 
           <Reveal delay={0.15}>
             {state === 'done' ? (
-              <div className="flex h-full min-h-[320px] flex-col justify-center rounded-card bg-surface-2/60 p-8">
+              <div role="status" aria-live="polite" className="flex h-full min-h-[320px] flex-col justify-center rounded-card bg-surface-2/60 p-8">
                 <p className="font-display text-[36px]">Thank you</p>
                 <p className="mt-2 text-[15px] text-muted">Message sent. I’ll reply from {site.email}.</p>
               </div>
@@ -97,7 +97,11 @@ export function Footer() {
                   {state === 'sending' ? 'Sending…' : 'Send'}
                 </button>
                 <p className="text-[13px] text-faint">No list, no tracking.</p>
-                {state === 'error' && <p className="text-[13px] text-accent">{error}</p>}
+                {state === 'error' && (
+                  <p role="status" aria-live="polite" className="text-[13px] text-accent">
+                    {error}
+                  </p>
+                )}
               </form>
             )}
           </Reveal>

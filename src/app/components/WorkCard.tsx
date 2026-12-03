@@ -25,7 +25,15 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
         ref={ref}
         to={`/work/${project.slug}`}
         className="group relative block"
-        onMouseEnter={() => setHover(true)}
+        onMouseEnter={(e) => {
+          // Put the label under the cursor straight away, rather than at the card’s corner.
+          const rect = ref.current?.getBoundingClientRect()
+          if (rect) {
+            x.set(e.clientX - rect.left)
+            y.set(e.clientY - rect.top)
+          }
+          setHover(true)
+        }}
         onMouseLeave={() => setHover(false)}
         onMouseMove={(e) => {
           const rect = ref.current?.getBoundingClientRect()
@@ -39,7 +47,7 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
           style={{ background: project.tint }}
         >
           <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
-            <Parallax src={project.cover} alt={project.title} className="size-full" strength={6} />
+            <Parallax src={project.cover} alt="" className="size-full" strength={6} />
           </div>
           <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-bg/85 px-3 py-1.5 text-[11.5px] font-medium text-fg backdrop-blur-sm">
             <span className="round size-1.5 rounded-full bg-accent" />
