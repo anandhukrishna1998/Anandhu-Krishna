@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local development (and set the same names in
+# Sites → Secrets when deployed). Only RESEND_API_KEY is required for the
+# contact form to send; the other two have sensible defaults.
+RESEND_API_KEY=
+CONTACT_TO=anandhukrishna091@gmail.com
+CONTACT_FROM=Portfolio <onboarding@resend.dev>
