@@ -1,6 +1,9 @@
-# Copy to .dev.vars for local development (and set the same names in
-# Sites → Secrets when deployed). Only RESEND_API_KEY is required for the
-# contact form to send; the other two have sensible defaults.
+# Copy to .dev.vars for local development. With `secrets` declared in
+# wrangler.jsonc, Wrangler reads only the names listed there — RESEND_API_KEY is
+# the only one the contact form needs to send.
 RESEND_API_KEY=
-CONTACT_TO=anandhukrishna091@gmail.com
-CONTACT_FROM=Portfolio <onboarding@resend.dev>
+# CONTACT_TO and CONTACT_FROM default to anandhukrishna091@gmail.com and
+# "Portfolio <onboarding@resend.dev>". To override them for a local run, declare
+# them under `vars` in wrangler.jsonc and uncomment the lines below.
+# CONTACT_TO=anandhukrishna091@gmail.com
+# CONTACT_FROM=Portfolio <onboarding@resend.dev>

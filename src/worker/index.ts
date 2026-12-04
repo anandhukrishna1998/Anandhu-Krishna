@@ -143,7 +143,7 @@ app.get('/api/health', (c) => c.json({ ok: true }))
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // Contact form. The message is forwarded to the inbox through Resend's HTTP
-// API: set RESEND_API_KEY in .dev.vars locally and in Sites → Secrets when
+// API: set RESEND_API_KEY in .dev.vars locally and as a Worker secret when
 // deployed (CONTACT_TO and CONTACT_FROM are optional). Without a key the form
 // says it is not connected instead of pretending the message was sent. Error
 // messages follow the page language (`lang` in the body, else Accept-Language).

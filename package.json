@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && node -e \"const fs=require('node:fs');for(const e of fs.readdirSync('dist',{withFileTypes:true}))if(e.isDirectory())try{fs.chmodSync('dist/'+e.name+'/.dev.vars',0o600)}catch{}\"",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "bun test tests"
