@@ -17,8 +17,12 @@ export const intros = Object.keys(introIds) as IntroId[]
 // opens with it, and any later choice in the lab wins.
 export const defaultIntro: IntroId = 'type'
 
-/** The count runs 1 to 100 before any exit starts. */
-export const introCountMs = 1500
+/**
+ * The count runs 1 to 100 before any exit starts. Two and a half seconds lets
+ * the photograph register without holding the page; the studies at /intro-lab
+ * share this clock, so a replay is the real loading page.
+ */
+export const introCountMs = 2500
 
 /** Each exit's length; the same numbers are the stylesheet's durations. */
 export const introExitMs: Record<IntroId, number> = {
