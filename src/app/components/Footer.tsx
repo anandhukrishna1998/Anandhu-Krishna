@@ -1,31 +1,38 @@
-import { ArrowUpRight } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 
-import { site } from '../../data/site'
+import { useLocale } from '../lib/i18n'
 import { useLocalTime } from '../lib/useLocalTime'
-import { Lines, Magnetic, Reveal } from './motion'
+import { Lines, Reveal } from './motion'
 
 export function Footer() {
-  const time = useLocalTime()
+  const { content, intlLocale } = useLocale()
+  const { site, copy } = content
+  const time = useLocalTime(site.timezone, intlLocale)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-  const [error, setError] = useState('')
+  // Keep the language the server answered in, so a language switch cannot leave
+  // an error in the other language sitting under the form.
+  const [error, setError] = useState<{ message: string; locale: string } | null>(null)
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     setState('sending')
     try {
+      setError(null)
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, lang: intlLocale.startsWith('fr') ? 'fr' : 'en' }),
       })
-      const body = (await response.json()) as { error?: string }
-      if (!response.ok) throw new Error(body.error ?? 'Could not send the message. Try again.')
+      // A static host answers a missing route with index.html, which is a 200
+      // that has no `ok`: only the API's own success may show the thank-you.
+      const body = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string }
+      if (!response.ok || body.ok !== true) throw new Error(body.error ?? copy.footer.error)
       setState('done')
-    } catch (error) {
+    } catch (cause) {
       setState('error')
-      setError(error instanceof Error ? error.message : 'Could not send the message. Try again.')
+      setError({ message: cause instanceof Error ? cause.message : copy.footer.error, locale: intlLocale })
     }
   }
 
@@ -34,62 +41,65 @@ export function Footer() {
 
   return (
     <footer id="contact" className="mt-32 border-t border-line sm:mt-44">
-      <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28">
+      <div className="page-shell py-20 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
-          <div>
-            <Lines as="h2" className="font-display text-[clamp(44px,7.5vw,112px)]" lines={['Let’s build', <>intelligent <span className="text-accent">realities</span></>]} />
-            <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Magnetic>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-6 text-[15px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
-                >
-                  {site.email}
-                  <ArrowUpRight className="size-4" />
-                </a>
-              </Magnetic>
-              <a href={site.phoneHref} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
-                {site.phone}
-              </a>
-            </Reveal>
-            <Reveal delay={0.25} className="mt-5 max-w-md text-pretty text-[14px] leading-relaxed text-muted">
-              <p>{site.availability}</p>
-            </Reveal>
+          <div className="min-w-0">
+            <Lines
+              as="h2"
+              className="font-display text-[clamp(44px,7.5vw,112px)]"
+              lines={[
+                copy.footer.headingLines[0],
+                <>
+                  {copy.footer.headingLines[1]} <span className="text-accent">{copy.footer.headingAccent}</span>
+                </>,
+              ]}
+            />
           </div>
 
-          <Reveal delay={0.15}>
+          <Reveal delay={0.15} className="min-w-0">
             {state === 'done' ? (
               <div role="status" aria-live="polite" className="flex h-full min-h-[320px] flex-col justify-center rounded-card bg-surface-2/60 p-8">
-                <p className="font-display text-[36px]">Thank you</p>
-                <p className="mt-2 text-[15px] text-muted">Message sent. I’ll reply from {site.email}.</p>
+                <p className="font-display text-[36px]">{copy.footer.thankYou}</p>
+                <p className="mt-2 text-[15px] text-muted">{copy.footer.sent(site.email)}</p>
               </div>
             ) : (
               <form onSubmit={submit} className="flex flex-col gap-3">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <input
                     required
-                    aria-label="Your name"
-                    placeholder="Your name"
+                    name="name"
+                    autoComplete="name"
+                    aria-label={copy.footer.name}
+                    placeholder={copy.footer.name}
                     className={field}
                     value={form.name}
+                    onInvalid={(e) => e.currentTarget.setCustomValidity(copy.footer.invalidName)}
+                    onInput={(e) => e.currentTarget.setCustomValidity('')}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                   />
                   <input
                     required
                     type="email"
-                    aria-label="Email"
-                    placeholder="Email"
+                    name="email"
+                    autoComplete="email"
+                    aria-label={copy.footer.email}
+                    placeholder={copy.footer.email}
                     className={field}
                     value={form.email}
+                    onInvalid={(e) => e.currentTarget.setCustomValidity(copy.footer.invalidEmail)}
+                    onInput={(e) => e.currentTarget.setCustomValidity('')}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                   />
                 </div>
                 <textarea
                   required
-                  aria-label="Message"
-                  placeholder="What are you building?"
+                  name="message"
+                  aria-label={copy.footer.message}
+                  placeholder={copy.footer.messagePlaceholder}
                   className={`${field} h-auto min-h-[140px] resize-none py-4`}
                   value={form.message}
+                  onInvalid={(e) => e.currentTarget.setCustomValidity(copy.footer.invalidMessage)}
+                  onInput={(e) => e.currentTarget.setCustomValidity('')}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                 />
                 <button
@@ -97,12 +107,12 @@ export function Footer() {
                   disabled={state === 'sending'}
                   className="h-14 rounded-control border border-fg text-[15px] font-medium transition-colors hover:bg-fg hover:text-bg disabled:opacity-50"
                 >
-                  {state === 'sending' ? 'Sending…' : 'Send'}
+                  {state === 'sending' ? copy.footer.sending : copy.footer.send}
                 </button>
-                <p className="text-[13px] text-faint">No list, no tracking.</p>
+                <p className="text-[13px] text-faint">{copy.footer.noTracking}</p>
                 {state === 'error' && (
                   <p role="status" aria-live="polite" className="text-[13px] text-accent">
-                    {error}
+                    {error?.locale === intlLocale ? error.message : copy.footer.error}
                   </p>
                 )}
               </form>
@@ -119,9 +129,14 @@ export function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link to="/open-source" className="link-draw text-muted transition-colors hover:text-fg">
+                {copy.home.openSourceLink}
+              </Link>
+            </li>
           </ul>
           <p className="text-faint sm:text-center">
-            {site.location}, {time}
+            {site.location} · {time}
           </p>
           <p className="text-faint sm:text-right">
             © {new Date().getFullYear()} {site.name}

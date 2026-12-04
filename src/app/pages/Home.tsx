@@ -1,22 +1,38 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { education, experience, now, projects, site, writing } from '../../data/site'
 import { Capabilities } from '../components/Capabilities'
 import { HeroField } from '../components/HeroField'
-import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
+import { Lines, Parallax, Reveal } from '../components/motion'
+import { RepoCard } from '../components/RepoCard'
+import { ArrowUpRight } from '../components/icons'
 import { WorkCard } from '../components/WorkCard'
 import { ease } from '../lib/ease'
+import { useLocale } from '../lib/i18n'
+import { useRevealed } from '../lib/intro'
 
 export function Home() {
+  const { content } = useLocale()
+  const { site, projects, openSource, experience, education, writing, now, copy } = content
+  const featuredOpenSource = openSource.slice(0, 3)
+  // On a first visit the loader is still in front of the page: the name starts
+  // its entrance only when the photograph begins to leave. An in-app
+  // navigation has nothing to hand off from, so it uses the short delays.
+  const { revealed, staged } = useRevealed()
+  const at = (stagedDelay: number, directDelay: number) => (staged ? stagedDelay : directDelay)
+
   return (
     <>
       {/* Hero */}
       <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
         <HeroField />
-        <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1, ease }} className="mb-7">
+        <div className="page-shell relative pb-10 pt-28 sm:pb-14">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={revealed ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.8, delay: at(1.05, 0.05), ease }}
+            className="mb-7"
+          >
             <Link
               to={now.href}
               className="link-draw inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-fg"
@@ -29,7 +45,12 @@ export function Home() {
           <h1 className="font-display text-[clamp(64px,13.5vw,210px)]">
             {site.name.split(' ').map((word, i) => (
               <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-                <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1.1, delay: 0.25 + i * 0.12, ease }}>
+                <motion.span
+                  className="block"
+                  initial={{ y: '110%' }}
+                  animate={revealed ? { y: 0 } : { y: '110%' }}
+                  transition={{ duration: 1.1, delay: at(0.55 + i * 0.12, i * 0.08), ease }}
+                >
                   {word}
                 </motion.span>
               </span>
@@ -37,16 +58,16 @@ export function Home() {
           </h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.6, ease }}
+            animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.9, delay: at(0.8, 0.14), ease }}
             className="font-display mt-6 text-[clamp(21px,2.6vw,36px)] text-fg"
           >
             {site.headline}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.78, ease }}
+            animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.9, delay: at(0.92, 0.22), ease }}
             className="mt-9 border-t border-fg/15 pt-6"
           >
             <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
@@ -57,15 +78,24 @@ export function Home() {
                     <li key={fact}>{fact}</li>
                   ))}
                 </ul>
-                <a
-                  href={site.cv}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-draw mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium"
-                >
-                  Download CV
-                  <ArrowUpRight className="size-3.5" />
-                </a>
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 lg:justify-end">
+                  <a
+                    href={site.cv}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-draw inline-flex items-center gap-1.5 text-[13px] font-medium text-fg"
+                  >
+                    {copy.home.downloadCv}
+                    <ArrowUpRight className="size-3.5" />
+                  </a>
+                  <Link
+                    to="/intro-lab"
+                    className="link-draw inline-flex items-center gap-1.5 text-[13px] text-muted transition-colors hover:text-fg"
+                  >
+                    {copy.home.introStudies}
+                    <ArrowUpRight className="size-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -85,34 +115,52 @@ export function Home() {
       </div>
 
       {/* Work */}
-      <section id="work" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
-        <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Selected work.']} />
+      <section id="work" className="page-shell scroll-mt-20 pt-24 sm:pt-32">
+        <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={[copy.home.selectedWork]} />
         <div className="mt-6 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
           <Reveal className="max-w-xl text-pretty text-[15px] leading-relaxed text-muted">
-            <p>Four projects from enterprise AI, research and big data — with repositories where they’re public.</p>
+            <p>{copy.home.workIntro}</p>
           </Reveal>
           <Reveal delay={0.1} className="shrink-0 text-[13px] tabular-nums text-faint">
-            {projects.length} projects, 2021 to now
+            {copy.home.projectCount(projects.length)}
           </Reveal>
         </div>
-        <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
+        <div className="wide-work-grid mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
           {projects.map((p, i) => (
             <WorkCard key={p.slug} project={p} index={i} />
           ))}
         </div>
       </section>
 
-      {/* Experience */}
-      <section id="experience" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Experience.']} />
-          <Reveal className="pb-1">
-            <a href={site.cv} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-1.5 text-[14px] font-medium">
-              Full CV (PDF)
-              <ArrowUpRight className="size-4" />
-            </a>
+      {/* Open source */}
+      <section id="open-source" className="page-shell scroll-mt-20 pt-32 sm:pt-44">
+        <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={[copy.home.openSource]} />
+            <Reveal className="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-muted">
+              <p>{copy.home.openSourceIntro}</p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1} className="shrink-0 text-[13px] tabular-nums text-faint">
+            {copy.home.openSourceCount(openSource.length)}
           </Reveal>
         </div>
+        <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-3">
+          {featuredOpenSource.map((repo) => (
+            <RepoCard key={repo.slug} repo={repo} />
+          ))}
+        </div>
+        <Reveal className="mt-10 border-t border-line pt-6">
+          <Link to="/open-source" className="link-draw inline-flex items-center gap-1.5 text-[14px] font-medium">
+            {copy.home.viewAllOpenSource(openSource.length)}
+            <ArrowUpRight className="size-4" aria-hidden />
+          </Link>
+        </Reveal>
+      </section>
+
+      {/* Experience */}
+      <section id="experience" className="page-shell scroll-mt-20 pt-32 sm:pt-44">
+        <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={[copy.home.experienceHeading]} />
         <ol className="mt-12 border-t border-line">
           {experience.map((role) => (
             <li
@@ -134,7 +182,7 @@ export function Home() {
           ))}
         </ol>
         <Reveal className="mt-6 flex flex-col gap-1 text-[14px] text-muted sm:flex-row sm:items-baseline sm:gap-3">
-          <span className="text-faint">Education</span>
+          <span className="text-faint">{copy.common.education}</span>
           <span>
             {education.degree} · {education.school.split(' — ')[0]}, {education.period}
           </span>
@@ -142,27 +190,23 @@ export function Home() {
       </section>
 
       {/* About teaser */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
+      <section className="page-shell pt-32 sm:pt-44">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
             <Parallax src="/images/portrait.jpg" alt={site.name} className="aspect-[3/4] max-w-[460px] rounded-image" strength={6} />
           </Reveal>
           <div className="flex flex-col justify-center">
-            <Lines
-              as="h2"
-              className="font-display text-balance text-[40px] sm:text-[56px] lg:text-[64px]"
-              lines={['From research', 'prototype to', 'production']}
-            />
-            <Reveal delay={0.2} className="mt-8 max-w-xl text-pretty text-[17px] leading-relaxed text-muted">
-              <p>
-                I’m an AI engineer working at the intersection of large language models, autonomous agentic workflows and scalable machine learning.
-                Master’s from EPITA Paris; designing and operating production AI at Hubicus (Ipsos BVA), AXA Group Operations and 6D Technologies.
-              </p>
-              <p className="mt-4">Based in {site.location}, working in English, French and Malayalam.</p>
+            <Lines as="h2" className="font-display text-balance text-[40px] sm:text-[56px] lg:text-[64px]" lines={copy.home.aboutLines} />
+            <Reveal delay={0.2} className="measure mt-8 text-pretty text-[17px] leading-relaxed text-muted">
+              {copy.home.aboutBody.map((paragraph, i) => (
+                <p key={paragraph} className={i > 0 ? 'mt-4' : undefined}>
+                  {paragraph}
+                </p>
+              ))}
             </Reveal>
             <Reveal delay={0.3} className="mt-8">
               <Link to="/about" className="link-draw inline-flex items-center gap-1.5 text-[15px] font-medium">
-                More about me
+                {copy.home.moreAbout}
                 <ArrowUpRight className="size-4" />
               </Link>
             </Reveal>
@@ -171,12 +215,12 @@ export function Home() {
       </section>
 
       {/* Capabilities */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
+      <section className="page-shell pt-32 sm:pt-44">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div className="min-w-0">
-            <Lines as="h2" className="font-display text-[34px] sm:text-[56px]" lines={['Capabilities.']} />
+            <Lines as="h2" className="font-display text-[34px] sm:text-[56px]" lines={[copy.home.capabilities]} />
             <Reveal delay={0.1} className="mt-4 max-w-xs text-[15px] text-muted">
-              The stack I actually work in, from serving to graphs.
+              {copy.home.capabilitiesIntro}
             </Reveal>
           </div>
           <Capabilities />
@@ -184,11 +228,11 @@ export function Home() {
       </section>
 
       {/* Notebook */}
-      <section id="writing" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
+      <section id="writing" className="page-shell scroll-mt-20 pt-32 sm:pt-44">
         <div className="flex items-end justify-between gap-8">
-          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['The notebook.']} />
+          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={[copy.home.notebook]} />
           <Reveal className="hidden max-w-[280px] text-right text-[13.5px] leading-snug text-muted sm:block">
-            Notes on LLMs, retrieval and what survives contact with production.
+            {copy.home.notebookIntro}
           </Reveal>
         </div>
         <ul className="mt-12 border-t border-line">
@@ -198,7 +242,7 @@ export function Home() {
                 <span className="text-[13px] tabular-nums text-faint">{note.index}</span>
                 <span>
                   <span className="font-display block text-[26px] transition-colors group-hover:text-accent sm:text-[34px]">{note.title}</span>
-                  <span className="mt-1 block text-[14.5px] text-muted">{note.blurb}</span>
+                  <span className="measure mt-1 block text-[14.5px] text-muted">{note.blurb}</span>
                 </span>
                 <span className="flex items-center gap-4 text-[13px] text-faint">
                   {note.meta}
@@ -212,34 +256,25 @@ export function Home() {
         </ul>
         <Reveal className="mt-6">
           <a
-            href={site.socials.find((s) => s.label === 'Medium')?.href}
+            href={site.medium}
             target="_blank"
             rel="noreferrer"
             className="link-draw inline-flex items-center gap-1.5 text-[14px] text-muted"
           >
-            Read everything on Medium
+            {copy.home.readMedium}
             <ArrowUpRight className="size-3.5" />
           </a>
         </Reveal>
       </section>
 
       {/* Now */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
+      <section className="page-shell pt-32 sm:pt-44">
         <div className="rounded-[32px] bg-fg px-6 py-14 text-bg sm:px-14 sm:py-20">
           <div className="mx-auto max-w-3xl">
-            <p className="text-[12.5px] text-bg/60">{now.label}</p>
+            <p className="text-[12.5px] text-bg/70">{now.label}</p>
             <p className="font-display mt-5 text-balance text-[30px] leading-[1.1] sm:text-[44px]">{now.role}</p>
             <p className="mt-6 max-w-2xl text-pretty text-[16px] leading-relaxed text-bg/70">{now.body}</p>
-            <p className="mt-6 max-w-2xl text-pretty text-[15px] leading-relaxed text-bg/50">{site.availability}</p>
-            <Magnetic className="mt-9">
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex h-12 items-center gap-2 rounded-[14px] bg-bg px-6 text-[14px] font-medium text-fg transition-colors hover:bg-bg/90"
-              >
-                Start a conversation
-                <ArrowUpRight className="size-4" />
-              </a>
-            </Magnetic>
+            <p className="mt-6 max-w-2xl text-pretty text-[15px] leading-relaxed text-bg/70">{site.availability}</p>
           </div>
         </div>
       </section>

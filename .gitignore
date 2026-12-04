@@ -6,3 +6,5 @@ dist
 !.dev.vars.example
 .DS_Store
 *.log
+# Working art: the alternates that were not chosen are not part of the site.
+/artwork/

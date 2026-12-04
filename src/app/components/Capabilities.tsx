@@ -1,13 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Plus } from 'lucide-react'
 import { useState } from 'react'
 
-import { capabilities } from '../../data/site'
 import { cx } from '../lib/cx'
 import { ease } from '../lib/ease'
+import { useContent } from '../lib/i18n'
+import { Plus } from './icons'
 
 /** The stack, grouped and expandable: one group open at a time. */
 export function Capabilities() {
+  const { capabilities } = useContent()
   const [open, setOpen] = useState(0)
   return (
     <ul className="min-w-0 border-t border-line">

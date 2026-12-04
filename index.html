@@ -1,15 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f2efe9" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#121110" />
     <title>Anandhu Krishna — AI Engineer & Data Scientist</title>
     <meta
       name="description"
-      content="Portfolio of Anandhu Krishna — AI Engineer & Data Scientist specializing in LLMs, Agentic Architectures, Knowledge Graphs, and High-Performance ML Systems in Paris, France."
+      content="Portfolio of Anandhu Krishna — AI engineer in Paris. Sovereign LLM inference at Hubicus (Ipsos BVA); computable insurance-contract knowledge graphs at AXA."
     />
+    <!-- The loading page's two layers start downloading before React can ask
+         for them. Reduced-motion visitors skip the intro entirely, so the
+         media query keeps the photographs off their connection. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/anandhu-skydive-hero.webp"
+      fetchpriority="high"
+      media="(prefers-reduced-motion: no-preference)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/anandhu-skydive-cutout.webp"
+      media="(prefers-reduced-motion: no-preference)"
+    />
+    <!-- The two faces the first screen is set in. Same-origin fonts still need
+         crossorigin on a preload to match the font request. -->
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin-wdth.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Set the saved theme and language before first paint so neither flashes.
+      // The first visit is dark: a saved choice wins, the OS preference does
+      // not. Keep this rule in sync with resolveTheme in
+      // src/app/lib/themeDefault.ts, initialTheme in src/app/lib/theme.tsx and
+      // initialLocale in src/app/lib/i18n.tsx. The providers read the same
+      // keys and keep them in sync after mount.
+      ;(() => {
+        try {
+          const savedTheme = localStorage.getItem('theme')
+          const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme)
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121110' : '#f2efe9')
+          const savedLocale = localStorage.getItem('locale')
+          document.documentElement.lang =
+            savedLocale === 'en' || savedLocale === 'fr' ? savedLocale : navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
+        } catch {
+          // Storage can be unavailable in private mode; the app still works.
+        }
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>

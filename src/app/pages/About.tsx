@@ -1,14 +1,16 @@
-import { ArrowUpRight } from 'lucide-react'
-
-import { education, experience, site, stats, whoami } from '../../data/site'
+import { ArrowUpRight } from '../components/icons'
 import { Lines, Parallax, Reveal } from '../components/motion'
+import { useLocale } from '../lib/i18n'
 
 export function About() {
+  const { content } = useLocale()
+  const { site, experience, education, stats, whoami, copy } = content
+
   return (
-    <article className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-36">
-      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['Curating knowledge.', 'Zero syntax errors.']} />
+    <article className="page-shell pt-28 sm:pt-36">
+      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={copy.about.titleLines} />
       <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
-        <Reveal className="min-w-0">
+        <Reveal className="min-w-0 max-w-[560px]">
           <Parallax src="/images/portrait.jpg" alt={site.name} className="aspect-[3/4] rounded-image" strength={6} />
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
             {site.socials.map((s) => (
@@ -20,36 +22,19 @@ export function About() {
               </li>
             ))}
           </ul>
-          <a
-            href={site.cv}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-flex h-11 items-center gap-2 rounded-[13px] border border-line-strong px-5 text-[14px] font-medium transition-colors hover:border-fg hover:bg-fg hover:text-bg"
-          >
-            Full CV (PDF)
-            <ArrowUpRight className="size-4" />
-          </a>
         </Reveal>
         <div className="min-w-0">
-          <Reveal className="text-pretty text-[19px] leading-relaxed sm:text-[22px]">
-            <p>
-              I’m an AI engineer on a mission to explore the world and tick off a carefully curated bucket list — executing goals without hitting
-              any syntax errors.
-            </p>
+          <Reveal className="measure text-pretty text-[19px] leading-relaxed sm:text-[22px]">
+            <p>{copy.about.intro}</p>
           </Reveal>
-          <Reveal delay={0.1} className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-muted">
-            <p>
-              I did my Master’s at EPITA Paris in Computer Science (Data Science & Analysis), with hands-on experience designing and operating
-              production AI systems at Hubicus (IPSOS), AXA Group Operations and 6D Technologies.
-            </p>
-            <p>
-              I’m based in {site.location}, and I work in English, French and Malayalam. Most of what I build lives inside products rather than on a
-              demo page, so the projects here are a selection rather than everything I’ve built.
-            </p>
+          <Reveal delay={0.1} className="measure mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-muted">
+            {copy.about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-16">
-            <h2 className="text-[14px] text-muted">Experience</h2>
+          <Reveal delay={0.15} className="measure mt-16">
+            <h2 className="text-[14px] text-muted">{copy.about.experience}</h2>
             <ol className="mt-4 divide-y divide-line border-y border-line">
               {experience.map((role) => (
                 <li key={`${role.company}-${role.period}`} className="py-6">
@@ -70,8 +55,8 @@ export function About() {
             </ol>
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-12">
-            <h2 className="text-[14px] text-muted">Education</h2>
+          <Reveal delay={0.15} className="measure mt-12">
+            <h2 className="text-[14px] text-muted">{copy.common.education}</h2>
             <div className="mt-4 border-y border-line py-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <span className="text-[16px] font-medium">{education.degree}</span>
@@ -84,18 +69,16 @@ export function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-16 min-w-0">
-            <h2 className="text-[14px] text-muted">whoami</h2>
+          <Reveal delay={0.2} className="measure mt-16 min-w-0">
+            <h2 className="text-[14px] text-muted">{copy.about.whoami}</h2>
             <pre className="mt-4 max-w-full overflow-x-auto rounded-card border border-line bg-surface p-6 font-mono text-[13px] leading-7 sm:text-[14px]">
               <code>
                 <span className="text-faint">const</span> anandhu = {'{'}
-                {'\n'}
                 {whoami.map((line) => (
                   <span key={line.key} className="block pl-4">
                     <span className="text-muted">{line.key}</span>
                     <span className="text-faint">: </span>
                     <span className="text-accent">{line.value}</span>,
-                    {line.note && <span className="text-faint"> {line.note}</span>}
                   </span>
                 ))}
                 {'}'}
@@ -103,7 +86,7 @@ export function About() {
             </pre>
           </Reveal>
 
-          <Reveal delay={0.25} className="mt-16 grid grid-cols-3 gap-4 sm:gap-6">
+          <Reveal delay={0.25} className="measure mt-16 grid grid-cols-3 gap-4 sm:gap-6">
             {stats.map(([value, label]) => (
               <div key={label} className="min-w-0">
                 <p className="font-display text-[clamp(28px,9vw,72px)] leading-none tabular-nums">{value}</p>

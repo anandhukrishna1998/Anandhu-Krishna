@@ -1,4 +1,4 @@
-import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef, type ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
@@ -53,42 +53,8 @@ export function Parallax({ src, alt, className, strength = 8 }: { src: string; a
         style={reduce ? undefined : { y }}
         className="absolute inset-0 size-full scale-[1.12] object-cover"
         loading="lazy"
+        decoding="async"
       />
     </div>
-  )
-}
-
-/** A button that leans toward the cursor. */
-export function Magnetic({ children, className, strength = 0.3 }: { children: ReactNode; className?: string; strength?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 })
-  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 })
-  return (
-    <motion.div
-      ref={ref}
-      style={reduce ? undefined : { x, y }}
-      className={cx('inline-block', className)}
-      onMouseMove={
-        reduce
-          ? undefined
-          : (e) => {
-              const rect = ref.current?.getBoundingClientRect()
-              if (!rect) return
-              x.set((e.clientX - rect.left - rect.width / 2) * strength)
-              y.set((e.clientY - rect.top - rect.height / 2) * strength)
-            }
-      }
-      onMouseLeave={
-        reduce
-          ? undefined
-          : () => {
-              x.set(0)
-              y.set(0)
-            }
-      }
-    >
-      {children}
-    </motion.div>
   )
 }
